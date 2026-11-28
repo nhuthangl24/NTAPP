@@ -1,23 +1,29 @@
 rules_version = '2';
 
-// Recommended Firestore Security Rules snippet for NTAPP collections inside luminastudy-3b04b.
+// Firestore Security Rules for NTAPP collections inside luminastudy-3b04b.
 // Merge these match blocks into your existing Firebase Console Firestore Rules so your other
 // collections (e.g., users, courses) remain unaffected.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isNtappAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'luunhuthang2402@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
     match /ntapp_resources/{resourceId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isNtappAdmin();
     }
 
     match /ntapp_guides/{guideId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isNtappAdmin();
     }
 
     match /ntapp_activity/{activityId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isNtappAdmin();
     }
   }
 }

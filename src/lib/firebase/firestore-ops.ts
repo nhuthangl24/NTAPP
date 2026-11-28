@@ -9,6 +9,11 @@ import {
 import { GUIDE_ITEMS } from "@/data/guides";
 import { SOFTWARE_ITEMS } from "@/data/software";
 import {
+  ALLOWED_ADMIN_EMAIL,
+  isAuthorizedAdminUser,
+} from "@/lib/firebase/admin-auth";
+import {
+  getFirebaseClientAuth,
   getFirestoreDb,
   isFirebaseConfigured,
   NTAPP_COLLECTIONS,
@@ -17,10 +22,20 @@ import type { AdminActivityItem } from "@/types/admin";
 import type { ResourceItem } from "@/types/catalog";
 import type { GuideItem } from "@/types/guide";
 
-export async function saveResourceToFirestore(item: ResourceItem): Promise<void> {
+function assertAuthorizedAdmin(): void {
   if (!isFirebaseConfigured()) {
     throw new Error("Firebase is not configured.");
   }
+  const currentUser = getFirebaseClientAuth().currentUser;
+  if (!isAuthorizedAdminUser(currentUser)) {
+    throw new Error(
+      `Unauthorized: Chỉ Gmail ${ALLOWED_ADMIN_EMAIL} mới được phép thay đổi dữ liệu Admin.`
+    );
+  }
+}
+
+export async function saveResourceToFirestore(item: ResourceItem): Promise<void> {
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   const docRef = doc(db, NTAPP_COLLECTIONS.resources, item.slug);
   await setDoc(docRef, {
@@ -33,19 +48,19 @@ export async function updateResourceStatusInFirestore(
   slug: string,
   status: "published" | "draft"
 ): Promise<void> {
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   await updateDoc(doc(db, NTAPP_COLLECTIONS.resources, slug), { status });
 }
 
 export async function deleteResourceFromFirestore(slug: string): Promise<void> {
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   await deleteDoc(doc(db, NTAPP_COLLECTIONS.resources, slug));
 }
 
 export async function saveGuideToFirestore(guide: GuideItem): Promise<void> {
-  if (!isFirebaseConfigured()) {
-    throw new Error("Firebase is not configured.");
-  }
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   await setDoc(doc(db, NTAPP_COLLECTIONS.guides, guide.slug), {
     ...guide,
@@ -54,6 +69,7 @@ export async function saveGuideToFirestore(guide: GuideItem): Promise<void> {
 }
 
 export async function deleteGuideFromFirestore(slug: string): Promise<void> {
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   await deleteDoc(doc(db, NTAPP_COLLECTIONS.guides, slug));
 }
@@ -63,6 +79,7 @@ export async function recordAdminActivity(
   titleEn: string
 ): Promise<void> {
   if (!isFirebaseConfigured()) return;
+  if (!isAuthorizedAdminUser(getFirebaseClientAuth().currentUser)) return;
   try {
     const db = getFirestoreDb();
     const now = new Date();
@@ -82,6 +99,7 @@ export async function recordAdminActivity(
 }
 
 export async function seedStarterResourceToFirestore(): Promise<number> {
+  assertAuthorizedAdmin();
   const db = getFirestoreDb();
   const [resSnap, guideSnap] = await Promise.all([
     getDocs(collection(db, NTAPP_COLLECTIONS.resources)),

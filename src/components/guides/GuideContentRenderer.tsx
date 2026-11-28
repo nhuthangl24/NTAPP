@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { resourceRepository } from "@/lib/repositories";
-import { getResourceHref } from "@/lib/utils";
+import { getResourceHref, shouldBypassImageOptimization } from "@/lib/utils";
 import type { Locale } from "@/types/catalog";
 import type { GuideBlock } from "@/types/guide";
 import { CodeBlock } from "./CodeBlock";
@@ -156,6 +156,7 @@ export async function GuideContentRenderer({
                     src={block.src}
                     alt={block.alt}
                     fill
+                    unoptimized={shouldBypassImageOptimization(block.src)}
                     sizes="(max-width: 1024px) 100vw, 720px"
                     className="object-cover"
                   />

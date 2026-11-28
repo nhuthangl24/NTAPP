@@ -127,3 +127,13 @@ export function buildCanonicalUrl(locale: Locale, path: string): string {
   const cleanPath = normalizedPath === "/" ? "" : normalizedPath;
   return `${SITE_CONFIG.siteUrl}/${locale}${cleanPath}`;
 }
+
+export function shouldBypassImageOptimization(src: string): boolean {
+  const normalized = src.trim().toLowerCase().split("?")[0] ?? "";
+  return (
+    normalized.endsWith(".svg") ||
+    normalized.startsWith("http://") ||
+    normalized.startsWith("https://") ||
+    normalized.startsWith("data:")
+  );
+}

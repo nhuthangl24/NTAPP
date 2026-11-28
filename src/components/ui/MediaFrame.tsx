@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, shouldBypassImageOptimization } from "@/lib/utils";
 
 interface MediaFrameProps {
   src: string;
@@ -31,6 +31,8 @@ export function MediaFrame({
         alt={alt}
         fill
         priority={priority}
+        loading={priority ? "eager" : undefined}
+        unoptimized={shouldBypassImageOptimization(src)}
         sizes={sizes}
         className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
       />
