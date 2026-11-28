@@ -3,7 +3,13 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/Badge";
-import { Link } from "@/lib/i18n/navigation";
+import {
+  deleteResourceFromFirestore,
+  recordAdminActivity,
+  seedStarterResourceToFirestore,
+  updateResourceStatusInFirestore,
+} from "@/lib/firebase/firestore-ops";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import { cn, hasAnyActiveDownload } from "@/lib/utils";
 import type { Locale, ResourceItem, ResourceSection } from "@/types/catalog";
 
@@ -22,9 +28,12 @@ export function AdminResourcesClient({
 }: AdminResourcesClientProps) {
   const t = useTranslations("admin.resources");
   const tCategories = useTranslations("categories");
+  const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   const attentionCount = useMemo(
     () =>
@@ -57,10 +66,65 @@ export function AdminResourcesClient({
     });
   }, [resources, activeTab, initialQuery]);
 
-  const toggleSelect = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+  const toggleSelect = (slug: string) => {
+    setSelectedSlugs((prev) =>
+      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
     );
+  };
+
+  const handleBulkStatus = async (status: "published" | "draft") => {
+    if (selectedSlugs.length === 0) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await Promise.all(
+        selectedSlugs.map((slug) => updateResourceStatusInFirestore(slug, status))
+      );
+      await recordAdminActivity(
+        `Cập nhật trạng thái ${selectedSlugs.length} tài nguyên (${status})`,
+        `Updated status for ${selectedSlugs.length} resource(s) (${status})`
+      );
+      setSelectedSlugs([]);
+      router.refresh();
+    } catch (err) {
+      setFeedback((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (selectedSlugs.length === 0) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await Promise.all(
+        selectedSlugs.map((slug) => deleteResourceFromFirestore(slug))
+      );
+      await recordAdminActivity(
+        `Xóa ${selectedSlugs.length} tài nguyên khỏi Firestore`,
+        `Deleted ${selectedSlugs.length} resource(s) from Firestore`
+      );
+      setSelectedSlugs([]);
+      router.refresh();
+    } catch (err) {
+      setFeedback((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSeedStarter = async () => {
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await seedStarterResourceToFirestore();
+      router.refresh();
+    } catch (err) {
+      setFeedback((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -130,13 +194,31 @@ export function AdminResourcesClient({
           </button>
         </div>
 
-        <Link
-          href="/admin/resources/nt-theme"
-          className="bg-accent px-4 py-2 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
-        >
-          {t("addResource")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {resources.length === 0 ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleSeedStarter}
+              className="border border-hairline bg-surface px-4 py-2 text-xs text-ink hover:border-accent-border"
+            >
+              {t("seedStarter")}
+            </button>
+          ) : null}
+          <Link
+            href="/admin/resources/new"
+            className="bg-accent px-4 py-2 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+          >
+            {t("addResource")}
+          </Link>
+        </div>
       </div>
+
+      {feedback ? (
+        <div className="border border-amber-border bg-amber-bg px-4 py-2.5 text-xs text-amber-text">
+          {feedback}
+        </div>
+      ) : null}
 
       {/* Table */}
       <div className="overflow-x-auto border border-hairline bg-surface">
@@ -158,7 +240,7 @@ export function AdminResourcesClient({
           <tbody className="divide-y divide-hairline">
             {filtered.map((item) => {
               const hasActive = hasAnyActiveDownload(item);
-              const checked = selectedIds.includes(item.id);
+              const checked = selectedSlugs.includes(item.slug);
               return (
                 <tr
                   key={item.id}
@@ -168,7 +250,7 @@ export function AdminResourcesClient({
                     <input
                       type="checkbox"
                       checked={checked}
-                      onChange={() => toggleSelect(item.id)}
+                      onChange={() => toggleSelect(item.slug)}
                       aria-label={`Select ${item.title}`}
                       className="h-3.5 w-3.5 accent-accent-text"
                     />
@@ -223,9 +305,36 @@ export function AdminResourcesClient({
 
       {/* Bulk Action Footer */}
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-ink-muted">
-        <p>
-          {t("selectedCount", { count: selectedIds.length })} · {t("bulkActions")}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span>
+            {t("selectedCount", { count: selectedSlugs.length })} · {t("bulkActions")}
+          </span>
+          <button
+            type="button"
+            disabled={busy || selectedSlugs.length === 0}
+            onClick={() => handleBulkStatus("published")}
+            className="border border-hairline bg-surface px-2.5 py-1 text-ink disabled:opacity-40 hover:border-accent-border"
+          >
+            {t("bulkPublish")}
+          </button>
+          <button
+            type="button"
+            disabled={busy || selectedSlugs.length === 0}
+            onClick={() => handleBulkStatus("draft")}
+            className="border border-hairline bg-surface px-2.5 py-1 text-ink disabled:opacity-40 hover:border-strong"
+          >
+            {t("bulkDraft")}
+          </button>
+          <button
+            type="button"
+            disabled={busy || selectedSlugs.length === 0}
+            onClick={handleBulkDelete}
+            className="border border-amber-border bg-amber-bg px-2.5 py-1 text-amber-text disabled:opacity-40"
+          >
+            {t("bulkDelete")}
+          </button>
+        </div>
+
         <p className="font-mono">
           {t("pageSummary", { shown: filtered.length, total: resources.length })}
         </p>

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { guideRepository, resourceRepository } from "@/lib/repositories";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [resources, guides] = await Promise.all([
     resourceRepository.list(),

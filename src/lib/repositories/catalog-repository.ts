@@ -1,6 +1,13 @@
+import { cache } from "react";
+import { collection, getDocs } from "firebase/firestore/lite";
 import { GAMES_ITEMS } from "@/data/games";
 import { SOFTWARE_ITEMS } from "@/data/software";
 import { TOOLS_ITEMS } from "@/data/tools";
+import {
+  getFirestoreDb,
+  isFirebaseConfigured,
+  NTAPP_COLLECTIONS,
+} from "@/lib/firebase/config";
 import type {
   PlatformKey,
   ResourceCategoryKey,
@@ -10,11 +17,133 @@ import type {
 } from "@/types/catalog";
 import type { ResourceRepository } from "./interfaces";
 
-const ALL_RESOURCES: ResourceItem[] = [
+const LOCAL_FALLBACK_RESOURCES: ResourceItem[] = [
   ...SOFTWARE_ITEMS,
   ...TOOLS_ITEMS,
   ...GAMES_ITEMS,
 ];
+
+function normalizeResourceDoc(id: string, raw: Record<string, unknown>): ResourceItem {
+  const slug = typeof raw.slug === "string" && raw.slug ? raw.slug : id;
+  const title = typeof raw.title === "string" && raw.title ? raw.title : slug;
+  const descObj = (raw.description ?? {}) as Partial<ResourceItem["description"]>;
+  const contentObj = (raw.content ?? {}) as Partial<ResourceItem["content"]>;
+  const platLabelObj = (raw.platformLabel ?? {}) as Partial<ResourceItem["platformLabel"]>;
+  const thumbObj = (raw.thumbnail ?? {}) as Partial<ResourceItem["thumbnail"]>;
+
+  return {
+    id: typeof raw.id === "string" ? raw.id : id,
+    slug,
+    section:
+      raw.section === "tools" || raw.section === "games"
+        ? raw.section
+        : "software",
+    title,
+    description: {
+      vi: descObj.vi ?? descObj.en ?? "",
+      en: descObj.en ?? descObj.vi ?? "",
+    },
+    content: {
+      vi: contentObj.vi ?? contentObj.en ?? descObj.vi ?? "",
+      en: contentObj.en ?? contentObj.vi ?? descObj.en ?? "",
+    },
+    category: (typeof raw.category === "string"
+      ? raw.category
+      : "utilities") as ResourceCategoryKey,
+    tags: Array.isArray(raw.tags)
+      ? raw.tags.filter((t): t is string => typeof t === "string")
+      : [],
+    thumbnail: {
+      id: thumbObj.id ?? `${slug}-thumb`,
+      src:
+        typeof thumbObj.src === "string" && thumbObj.src
+          ? thumbObj.src
+          : "/images/nt-theme/01-kho-theme.png",
+      alt: thumbObj.alt ?? { vi: title, en: title },
+      accentVariant: thumbObj.accentVariant ?? "square",
+      accentSize: thumbObj.accentSize ?? "md",
+    },
+    screenshots: Array.isArray(raw.screenshots)
+      ? (raw.screenshots as ResourceItem["screenshots"])
+      : [],
+    platform: Array.isArray(raw.platform)
+      ? (raw.platform as PlatformKey[])
+      : ["stock-os"],
+    platformLabel: {
+      vi: platLabelObj.vi ?? platLabelObj.en ?? "Stock OS",
+      en: platLabelObj.en ?? platLabelObj.vi ?? "Stock OS",
+    },
+    version: typeof raw.version === "string" ? raw.version : "1.0.0",
+    fileSize: typeof raw.fileSize === "string" ? raw.fileSize : "—",
+    developer: typeof raw.developer === "string" ? raw.developer : "nhuthangl24",
+    releaseDate:
+      typeof raw.releaseDate === "string" ? raw.releaseDate : "2026-11-28",
+    lastUpdated:
+      typeof raw.lastUpdated === "string" ? raw.lastUpdated : "2026-11-28",
+    downloadLinks: Array.isArray(raw.downloadLinks)
+      ? (raw.downloadLinks as ResourceItem["downloadLinks"])
+      : [],
+    installationInstructions: Array.isArray(raw.installationInstructions)
+      ? (raw.installationInstructions as ResourceItem["installationInstructions"])
+      : [],
+    installationNote: raw.installationNote as ResourceItem["installationNote"],
+    features: Array.isArray(raw.features)
+      ? (raw.features as ResourceItem["features"])
+      : [],
+    systemRequirements: (raw.systemRequirements ?? {
+      minimum: {
+        os: { vi: "Đa nền tảng", en: "Cross-platform" },
+        processor: "—",
+        memory: "—",
+        storage: "—",
+      },
+    }) as ResourceItem["systemRequirements"],
+    faq: Array.isArray(raw.faq) ? (raw.faq as ResourceItem["faq"]) : [],
+    featured: Boolean(raw.featured),
+    popular: Boolean(raw.popular),
+    popularityScore:
+      typeof raw.popularityScore === "number" ? raw.popularityScore : 50,
+    editorialBadge: raw.editorialBadge as ResourceItem["editorialBadge"],
+    status: raw.status === "draft" ? "draft" : "published",
+    relatedGuideSlugs: Array.isArray(raw.relatedGuideSlugs)
+      ? (raw.relatedGuideSlugs as string[])
+      : [],
+    relatedResourceSlugs: Array.isArray(raw.relatedResourceSlugs)
+      ? (raw.relatedResourceSlugs as string[])
+      : [],
+    translations: (raw.translations as ResourceItem["translations"]) ?? {
+      vi: {
+        title,
+        description: descObj.vi ?? "",
+        content: contentObj.vi ?? "",
+        complete: Boolean(title && descObj.vi),
+      },
+      en: {
+        title,
+        description: descObj.en ?? "",
+        content: contentObj.en ?? "",
+        complete: Boolean(title && descObj.en),
+      },
+    },
+  };
+}
+
+const fetchAllResources = cache(async (): Promise<ResourceItem[]> => {
+  if (!isFirebaseConfigured()) {
+    return LOCAL_FALLBACK_RESOURCES;
+  }
+
+  try {
+    const db = getFirestoreDb();
+    const snapshot = await getDocs(collection(db, NTAPP_COLLECTIONS.resources));
+    return snapshot.docs.map((d) =>
+      normalizeResourceDoc(d.id, d.data() as Record<string, unknown>)
+    );
+  } catch (err) {
+    console.error("[FirestoreResourceRepository] Failed to read Firestore:", err);
+    return LOCAL_FALLBACK_RESOURCES;
+  }
+});
 
 function sortResources(
   items: ResourceItem[],
@@ -38,8 +167,9 @@ function sortResources(
   }
 }
 
-export class LocalResourceRepository implements ResourceRepository {
+export class FirestoreResourceRepository implements ResourceRepository {
   async list(params: ResourceFilterParams = {}): Promise<ResourceItem[]> {
+    const allResources = await fetchAllResources();
     const {
       section,
       category,
@@ -51,7 +181,7 @@ export class LocalResourceRepository implements ResourceRepository {
       includeDrafts = false,
     } = params;
 
-    let filtered = ALL_RESOURCES.filter((item) =>
+    let filtered = allResources.filter((item) =>
       includeDrafts ? true : item.status === "published"
     );
 
@@ -92,8 +222,9 @@ export class LocalResourceRepository implements ResourceRepository {
     section: ResourceSection,
     slug: string
   ): Promise<ResourceItem | null> {
+    const all = await fetchAllResources();
     return (
-      ALL_RESOURCES.find(
+      all.find(
         (item) =>
           item.section === section &&
           item.slug === slug &&
@@ -103,7 +234,8 @@ export class LocalResourceRepository implements ResourceRepository {
   }
 
   async getAnyBySlug(slug: string): Promise<ResourceItem | null> {
-    return ALL_RESOURCES.find((item) => item.slug === slug) ?? null;
+    const all = await fetchAllResources();
+    return all.find((item) => item.slug === slug) ?? null;
   }
 
   async listFeatured(limit = 3): Promise<ResourceItem[]> {

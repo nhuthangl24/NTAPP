@@ -5,6 +5,8 @@ import { AdminSectionClient } from "@/components/admin/AdminSectionClient";
 import { guideRepository, resourceRepository } from "@/lib/repositories";
 import type { Locale } from "@/types/catalog";
 
+export const dynamic = "force-dynamic";
+
 const ALLOWED_SECTIONS = new Set([
   "guides",
   "categories",

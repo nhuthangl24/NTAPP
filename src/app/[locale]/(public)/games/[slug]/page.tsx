@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { routing } from "@/lib/i18n/routing";
-import { resourceRepository } from "@/lib/repositories";
 import {
   buildSectionDetailMetadata,
   renderSectionDetailPage,
 } from "@/lib/utils/section-pages";
 import type { Locale } from "@/types/catalog";
 
-export async function generateStaticParams() {
-  const items = await resourceRepository.list({ section: "games" });
-  return routing.locales.flatMap((locale) =>
-    items.map((item) => ({ locale, slug: item.slug }))
-  );
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

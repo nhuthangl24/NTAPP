@@ -4,6 +4,7 @@ import { Suspense, useState, type FormEvent, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ADMIN_NAV_ITEMS, SITE_CONFIG } from "@/config/site";
+import { FirebaseAuthWidget } from "@/components/admin/FirebaseAuthWidget";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
@@ -79,9 +80,7 @@ export function AdminShell({ children }: AdminShellProps) {
         </div>
 
         <div className="space-y-3 p-4">
-          <div className="border border-hairline bg-surface p-3 text-[11px] leading-relaxed text-ink-muted">
-            {tAdmin("demoBanner")}
-          </div>
+          <FirebaseAuthWidget />
           <Link
             href="/"
             className="block font-mono text-[11px] text-ink-muted transition-colors hover:text-accent-text"

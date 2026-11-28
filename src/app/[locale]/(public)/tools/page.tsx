@@ -6,6 +6,8 @@ import {
 } from "@/lib/utils/section-pages";
 import type { Locale } from "@/types/catalog";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

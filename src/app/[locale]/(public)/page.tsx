@@ -13,6 +13,8 @@ import { getResourceHref } from "@/lib/utils";
 import { createPageMetadata } from "@/lib/utils/metadata";
 import type { Locale } from "@/types/catalog";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

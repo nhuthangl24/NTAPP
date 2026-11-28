@@ -6,6 +6,8 @@ import { createPageMetadata } from "@/lib/utils/metadata";
 import type { Locale } from "@/types/catalog";
 import type { GuideCategoryKey } from "@/types/guide";
 
+export const dynamic = "force-dynamic";
+
 const VALID_CATEGORIES = new Set<GuideCategoryKey>([
   "getting-started",
   "install-download",

@@ -4,6 +4,8 @@ import { AdminResourcesClient } from "@/components/admin/AdminResourcesClient";
 import { resourceRepository } from "@/lib/repositories";
 import type { Locale } from "@/types/catalog";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

@@ -151,7 +151,7 @@ export async function GuideContentRenderer({
           case "image":
             return (
               <figure key={`img-${idx}`} className="my-4">
-                <div className="relative aspect-[16/9] w-full overflow-hidden border border-hairline bg-media">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-media">
                   <Image
                     src={block.src}
                     alt={block.alt}

@@ -2,17 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DownloadVerifyView } from "@/components/download/DownloadVerifyView";
-import { routing } from "@/lib/i18n/routing";
 import { resourceRepository } from "@/lib/repositories";
 import { createPageMetadata } from "@/lib/utils/metadata";
 import type { Locale } from "@/types/catalog";
 
-export async function generateStaticParams() {
-  const items = await resourceRepository.list();
-  return routing.locales.flatMap((locale) =>
-    items.map((item) => ({ locale, slug: item.slug }))
-  );
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

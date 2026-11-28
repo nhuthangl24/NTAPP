@@ -10,6 +10,14 @@ export const SITE_CONFIG = {
   authorName: "Luu Nhu Thang (nhuthangl24)",
   githubProfileUrl: "https://github.com/nhuthangl24",
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? null,
+  donateBank: {
+    bankName: "MB Bank",
+    bankFullName: "Ngân hàng TMCP Quân Đội (MB Bank)",
+    bin: "970422",
+    accountNo: "9704229202172453107",
+    accountHolder: "Luu Nhu Thang",
+    defaultNote: "Ung ho NTAPP",
+  },
   copyrightYear: 2026,
 } as const;
 

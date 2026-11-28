@@ -1,5 +1,6 @@
-import { Coffee, ExternalLink, Heart, MessageSquare, Star } from "lucide-react";
+import { ExternalLink, Heart, MessageSquare, Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { VietQrDonatePanel } from "@/components/download/VietQrDonatePanel";
 import { SITE_CONFIG } from "@/config/site";
 
 interface SupportAuthorCardProps {
@@ -17,12 +18,11 @@ export async function SupportAuthorCard({
   const issuesUrl = repositoryUrl.includes("github.com")
     ? `${repositoryUrl.replace(/\/$/, "")}/issues`
     : null;
-  const donateUrl = SITE_CONFIG.donateUrl;
 
   if (variant === "banner") {
     return (
       <section className="border border-hairline bg-surface p-6 sm:p-8">
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-text">
               {t("eyebrow")}
@@ -37,10 +37,8 @@ export async function SupportAuthorCard({
             <p className="mt-3 font-mono text-xs text-ink-muted">
               {t("authorLabel")}: <span className="text-ink">{authorName}</span>
             </p>
-          </div>
 
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href={repositoryUrl}
                 target="_blank"
@@ -52,25 +50,21 @@ export async function SupportAuthorCard({
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
 
-              {donateUrl ? (
+              {issuesUrl ? (
                 <a
-                  href={donateUrl}
+                  href={issuesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-hairline bg-canvas px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-strong"
                 >
-                  <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t("donateBtn")}</span>
+                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t("reportIssue")}</span>
                 </a>
               ) : null}
             </div>
-
-            {!donateUrl ? (
-              <p className="border border-hairline bg-canvas px-3 py-2 font-mono text-[11px] text-ink-muted">
-                {t("donateUnconfigured")}
-              </p>
-            ) : null}
           </div>
+
+          <VietQrDonatePanel />
         </div>
       </section>
     );
@@ -88,6 +82,10 @@ export async function SupportAuthorCard({
       <p className="mt-2 text-xs leading-relaxed text-ink-muted">
         {t("description")}
       </p>
+
+      <div className="mt-4">
+        <VietQrDonatePanel compact />
+      </div>
 
       <div className="mt-4 space-y-2">
         <a
@@ -111,22 +109,6 @@ export async function SupportAuthorCard({
             <span>{t("reportIssue")}</span>
           </a>
         ) : null}
-
-        {donateUrl ? (
-          <a
-            href={donateUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 border border-accent-border bg-accent-soft px-4 py-2 text-xs font-medium text-accent-text transition-colors hover:opacity-90"
-          >
-            <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t("donateBtn")}</span>
-          </a>
-        ) : (
-          <p className="border border-hairline bg-sidebar px-3 py-2 font-mono text-[10px] leading-relaxed text-ink-muted">
-            {t("donateUnconfigured")}
-          </p>
-        )}
       </div>
     </section>
   );

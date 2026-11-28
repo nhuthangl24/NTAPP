@@ -2,17 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { GuideArticleView } from "@/components/guides/GuideArticleView";
-import { routing } from "@/lib/i18n/routing";
 import { guideRepository } from "@/lib/repositories";
 import { createPageMetadata } from "@/lib/utils/metadata";
 import type { Locale } from "@/types/catalog";
 
-export async function generateStaticParams() {
-  const guides = await guideRepository.list();
-  return routing.locales.flatMap((locale) =>
-    guides.map((guide) => ({ locale, slug: guide.slug }))
-  );
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

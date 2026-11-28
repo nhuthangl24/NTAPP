@@ -104,7 +104,7 @@ export async function GuideArticleView({
             <MediaFrame
               src={guide.thumbnail.src}
               alt={guide.thumbnail.alt[locale]}
-              aspectClassName="aspect-[16/9]"
+              aspectClassName="aspect-[4/3]"
               priority
               sizes="(max-width: 1024px) 100vw, 680px"
             />

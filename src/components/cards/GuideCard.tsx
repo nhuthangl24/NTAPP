@@ -18,7 +18,7 @@ export function GuideCard({ guide, locale }: GuideCardProps) {
       <MediaFrame
         src={guide.thumbnail.src}
         alt={guide.thumbnail.alt[locale]}
-        aspectClassName="aspect-[16/9]"
+        aspectClassName="aspect-[4/3]"
         className="border border-transparent transition-colors group-hover:border-strong"
       />
       <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-accent-text">

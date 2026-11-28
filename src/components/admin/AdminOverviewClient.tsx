@@ -128,7 +128,7 @@ export async function AdminOverviewClient({
           </div>
 
           <Link
-            href="/admin/resources/nt-theme"
+            href="/admin/resources/new"
             className="mt-5 inline-flex bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
           >
             {t("addResource")}

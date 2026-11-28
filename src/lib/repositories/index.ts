@@ -1,18 +1,24 @@
+import { collection, getDocs } from "firebase/firestore/lite";
 import { ADMIN_RECENT_ACTIVITIES } from "@/data/site";
+import {
+  getFirestoreDb,
+  isFirebaseConfigured,
+  NTAPP_COLLECTIONS,
+} from "@/lib/firebase/config";
 import { hasAnyActiveDownload } from "@/lib/utils";
 import type {
   AdminActivityItem,
   AdminMaintenanceItem,
   AdminSummaryStats,
 } from "@/types/admin";
-import { LocalResourceRepository } from "./catalog-repository";
-import { LocalGuideRepository } from "./guide-repository";
+import { FirestoreResourceRepository } from "./catalog-repository";
+import { FirestoreGuideRepository } from "./guide-repository";
 import type { AdminRepository } from "./interfaces";
 
-class LocalAdminRepository implements AdminRepository {
+class FirestoreAdminRepository implements AdminRepository {
   constructor(
-    private readonly resources: LocalResourceRepository,
-    private readonly guides: LocalGuideRepository
+    private readonly resources: FirestoreResourceRepository,
+    private readonly guides: FirestoreGuideRepository
   ) {}
 
   async getSummaryStats(): Promise<AdminSummaryStats> {
@@ -113,13 +119,29 @@ class LocalAdminRepository implements AdminRepository {
   }
 
   async getRecentActivities(): Promise<AdminActivityItem[]> {
-    return ADMIN_RECENT_ACTIVITIES;
+    if (!isFirebaseConfigured()) {
+      return ADMIN_RECENT_ACTIVITIES;
+    }
+
+    try {
+      const db = getFirestoreDb();
+      const snap = await getDocs(collection(db, NTAPP_COLLECTIONS.activities));
+      if (snap.empty) {
+        return ADMIN_RECENT_ACTIVITIES;
+      }
+      const docs = snap.docs
+        .map((d) => d.data() as AdminActivityItem & { createdAtMs?: number })
+        .sort((a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0));
+      return docs.slice(0, 5);
+    } catch {
+      return ADMIN_RECENT_ACTIVITIES;
+    }
   }
 }
 
-export const resourceRepository = new LocalResourceRepository();
-export const guideRepository = new LocalGuideRepository();
-export const adminRepository = new LocalAdminRepository(
+export const resourceRepository = new FirestoreResourceRepository();
+export const guideRepository = new FirestoreGuideRepository();
+export const adminRepository = new FirestoreAdminRepository(
   resourceRepository,
   guideRepository
 );

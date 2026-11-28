@@ -266,7 +266,7 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       en: "TrimUI Brick Pro · v1.3.3",
     },
     status: "published",
-    relatedGuideSlugs: [],
+    relatedGuideSlugs: ["huong-dan-cai-dat-va-su-dung-nt-theme"],
     relatedResourceSlugs: [],
     translations: {
       vi: {

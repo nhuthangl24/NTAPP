@@ -2,16 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { AdminEditClient } from "@/components/admin/AdminEditClient";
-import { routing } from "@/lib/i18n/routing";
 import { resourceRepository } from "@/lib/repositories";
 import type { Locale } from "@/types/catalog";
 
-export async function generateStaticParams() {
-  const items = await resourceRepository.list({ includeDrafts: true });
-  return routing.locales.flatMap((locale) =>
-    items.map((item) => ({ locale, slug: item.slug }))
-  );
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -39,5 +33,5 @@ export default async function AdminEditResourcePage({
     notFound();
   }
 
-  return <AdminEditClient resource={resource} locale={loc} />;
+  return <AdminEditClient resource={resource} locale={loc} mode="edit" />;
 }
