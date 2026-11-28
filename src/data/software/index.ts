@@ -267,7 +267,7 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     },
     status: "published",
     relatedGuideSlugs: ["huong-dan-cai-dat-va-su-dung-nt-theme"],
-    relatedResourceSlugs: [],
+    relatedResourceSlugs: ["trimui-brick-pro-stock-os", "nx-redux-handheld"],
     translations: {
       vi: {
         title: "NT Theme",
@@ -283,6 +283,385 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
           "Online theme store, live UI preview, direct apply & sync, and built-in OTA updates crafted specifically for TrimUI Brick Pro (Stock OS).",
         content:
           "Online theme store and OTA updater for TrimUI Brick Pro.",
+        complete: true,
+      },
+    },
+  },
+  {
+    id: "sw-nx-redux",
+    slug: "nx-redux-handheld",
+    section: "software",
+    title: "NX Redux",
+    description: {
+      vi: "Custom Firmware gọn nhẹ, bật lên chơi ngay cho TrimUI Brick, Brick Pro, Smart Pro & Smart Pro S (hỗ trợ Game Switcher, Netplay, PortMaster, OTA).",
+      en: "Clean, pick-up-and-play custom firmware for TrimUI Brick, Brick Pro, Smart Pro & Smart Pro S featuring Game Switcher, Netplay, PortMaster, and OTA.",
+    },
+    content: {
+      vi: "NX Redux (nhánh phát triển từ NextUI / MinUI) thay thế giao diện mặc định bằng launcher tối giản tập trung vào trải nghiệm bật máy chơi ngay: ghi nhớ game gần nhất, danh sách yêu thích, Game Switcher chuyển nhanh giữa các game, RetroAchievements, Netplay, PortMaster, Artwork Manager và cập nhật trực tuyến qua WiFi.",
+      en: "NX Redux (forked from NextUI / MinUI) replaces the stock interface with a streamlined pick-up-and-play launcher: Quick Resume, Favorites, Game Switcher, RetroAchievements, Netplay, PortMaster, Artwork Manager, and on-device WiFi OTA updates.",
+    },
+    category: "system",
+    tags: ["nx-redux", "cfw", "trimui", "brick-pro", "brick", "smart-pro-s"],
+    thumbnail: {
+      id: "nx-redux-thumb",
+      src: "/images/guides/nx-redux-cover.jpg",
+      alt: {
+        vi: "Giao diện NX Redux chạy trên TrimUI Brick và TrimUI Smart Pro S",
+        en: "NX Redux running on TrimUI Brick and TrimUI Smart Pro S",
+      },
+      accentVariant: "bar",
+      accentSize: "lg",
+    },
+    screenshots: [
+      {
+        id: "nx-shot-1",
+        src: "/images/guides/nx-redux-cover.jpg",
+        alt: {
+          vi: "Màn hình Home của NX Redux trên máy TrimUI",
+          en: "NX Redux Home screen on TrimUI handhelds",
+        },
+        caption: {
+          vi: "Giao diện Home tối giản hiển thị game chơi gần nhất trên TrimUI Brick & Smart Pro S",
+          en: "Minimal Home launcher showing recently played titles on TrimUI handhelds",
+        },
+        accentVariant: "bar",
+        accentSize: "lg",
+      },
+    ],
+    platform: ["stock-os"],
+    platformLabel: {
+      vi: "TrimUI Brick / Brick Pro / Smart Pro",
+      en: "TrimUI Brick / Brick Pro / Smart Pro",
+    },
+    version: "2.5.1",
+    fileSize: "219.6 MB",
+    developer: "nx-redux",
+    releaseDate: "2026-11-07",
+    lastUpdated: "2026-11-07",
+    downloadLinks: [
+      {
+        id: "nx-brickpro-v251",
+        label: {
+          vi: "Brick Pro (v2.5.1)",
+          en: "Brick Pro (v2.5.1)",
+        },
+        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-brickpro.zip",
+        isPlaceholder: false,
+        isPrimary: true,
+        fileName: "NXRedux-v2.5.1-brickpro.zip",
+        manualVerificationStatus: "verified",
+      },
+      {
+        id: "nx-brick-v251",
+        label: {
+          vi: "Brick / Brick Hammer",
+          en: "Brick / Brick Hammer",
+        },
+        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-brick.zip",
+        isPlaceholder: false,
+        isPrimary: false,
+        fileName: "NXRedux-v2.5.1-brick.zip",
+        manualVerificationStatus: "verified",
+      },
+      {
+        id: "nx-smartpros-v251",
+        label: {
+          vi: "Smart Pro S",
+          en: "Smart Pro S",
+        },
+        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-smartpros.zip",
+        isPlaceholder: false,
+        isPrimary: false,
+        fileName: "NXRedux-v2.5.1-smartpros.zip",
+        manualVerificationStatus: "verified",
+      },
+      {
+        id: "nx-smartpro-v251",
+        label: {
+          vi: "Smart Pro",
+          en: "Smart Pro",
+        },
+        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-smartpro.zip",
+        isPlaceholder: false,
+        isPrimary: false,
+        fileName: "NXRedux-v2.5.1-smartpro.zip",
+        manualVerificationStatus: "verified",
+      },
+    ],
+    installationInstructions: [
+      {
+        stepNumber: "01",
+        description: {
+          vi: "Đảm bảo máy đã lên Stock Firmware tối thiểu (Brick/Hammer 1.1.1, Brick Pro 1.1.1/1.1.2, Smart Pro S 1.0.1/1.0.2).",
+          en: "Update your device to the minimum required Stock Firmware first (Brick/Hammer 1.1.1, Brick Pro 1.1.1/1.1.2, Smart Pro S 1.0.1/1.0.2).",
+        },
+      },
+      {
+        stepNumber: "02",
+        description: {
+          vi: "Format thẻ nhớ microSD sang exFAT, giải nén gói zip đúng dòng máy và chép toàn bộ (kèm thư mục trimui và MinUI.zip chưa giải nén) vào gốc thẻ.",
+          en: "Format your microSD card as exFAT, extract the device-specific zip, and copy everything including the trimui folder and unextracted MinUI.zip to the SD root.",
+        },
+      },
+      {
+        stepNumber: "03",
+        description: {
+          vi: "Chép sẵn Bios và Roms vào đúng thư mục con, cắm thẻ và bật nguồn để máy tự cài đặt trong lần boot đầu.",
+          en: "Preload your Bios and Roms subfolders, insert the card, and power on to run the automated first-boot installer.",
+        },
+      },
+    ],
+    installationNote: {
+      vi: "Lưu ý: Không giải nén tệp MinUI.zip và không dùng chung thẻ SD đã cài giữa các dòng máy khác nhau.",
+      en: "Note: Do not unzip MinUI.zip, and never swap a prepared SD card between different TrimUI models.",
+    },
+    features: [
+      {
+        title: { vi: "Launcher 4 Tab gọn nhẹ", en: "Clean 4-Tab Launcher" },
+        description: {
+          vi: "Home, Consoles, Collections và Tools chuyển nhanh bằng L1/R1; Game Switcher đổi game tức thì.",
+          en: "Home, Consoles, Collections, and Tools with L1/R1 switching and instant Game Switcher.",
+        },
+      },
+      {
+        title: { vi: "Nâng cấp Bluetooth Stack", en: "BlueZ Bluetooth Stack" },
+        description: {
+          vi: "Tự động nâng cấp BlueZ, bluez-alsa và SBC codec ngay ở lần cài đầu tiên.",
+          en: "Automatically upgrades BlueZ, bluez-alsa, and SBC audio codec on first boot.",
+        },
+      },
+      {
+        title: { vi: "Cập nhật OTA trực tiếp", en: "On-Device OTA Updates" },
+        description: {
+          vi: "Vào Settings → About để kiểm tra và cập nhật phiên bản mới trực tiếp qua WiFi.",
+          en: "Open Settings → About over Wi-Fi to check and install updates automatically.",
+        },
+      },
+    ],
+    systemRequirements: {
+      minimum: {
+        os: {
+          vi: "Stock OS tối thiểu: Brick 1.1.1 / Brick Pro 1.1.1+ / Smart Pro S 1.0.1+",
+          en: "Min Stock Firmware: Brick 1.1.1 / Brick Pro 1.1.1+ / Smart Pro S 1.0.1+",
+        },
+        processor: "TrimUI Handheld SoC",
+        memory: "Thẻ microSD exFAT",
+        storage: "~250 MB + Roms/Bios",
+      },
+    },
+    faq: [
+      {
+        question: {
+          vi: "Có thể cài đè hoặc cập nhật NX Redux bằng tay không?",
+          en: "Can I update NX Redux manually without WiFi?",
+        },
+        answer: {
+          vi: "Có. Chỉ cần copy tệp MinUI.zip mới (giữ nguyên file nén .zip) đè vào thư mục gốc thẻ nhớ và khởi động lại máy.",
+          en: "Yes. Copy the new release's MinUI.zip (without unzipping) to the root of your SD card and reboot.",
+        },
+      },
+    ],
+    featured: true,
+    popular: true,
+    popularityScore: 95,
+    editorialBadge: {
+      vi: "CFW · v2.5.1",
+      en: "CFW · v2.5.1",
+    },
+    status: "published",
+    relatedGuideSlugs: ["huong-dan-cai-dat-nx-redux-trimui"],
+    relatedResourceSlugs: ["trimui-brick-pro-stock-os", "nt-theme"],
+    translations: {
+      vi: {
+        title: "NX Redux",
+        description:
+          "Custom Firmware gọn nhẹ, bật lên chơi ngay cho TrimUI Brick, Brick Pro, Smart Pro & Smart Pro S.",
+        content: "Launcher tối giản hỗ trợ Game Switcher, Netplay, PortMaster và OTA.",
+        complete: true,
+      },
+      en: {
+        title: "NX Redux",
+        description:
+          "Clean, pick-up-and-play custom firmware for TrimUI Brick, Brick Pro, Smart Pro & Smart Pro S.",
+        content: "Minimal launcher with Game Switcher, Netplay, PortMaster, and OTA.",
+        complete: true,
+      },
+    },
+  },
+  {
+    id: "sw-brickpro-stock-os",
+    slug: "trimui-brick-pro-stock-os",
+    section: "software",
+    title: "TrimUI Brick Pro Stock OS (TG4040)",
+    description: {
+      vi: "Firmware gốc (.awimg), SD Recovery (.img) và gói dữ liệu thẻ nhớ nền (SD Base) chính thức cho TrimUI Brick Pro TG4040.",
+      en: "Official Stock OS firmware (.awimg), SD Recovery (.img), and SD Base assets package for TrimUI Brick Pro (TG4040).",
+    },
+    content: {
+      vi: "Tổng hợp 3 gói phát hành chính thức từ hai kho trimui/firmware_brickpro (v1.1.1-20260717 sửa lỗi lệch màn hình LCD và độ nhạy joystick) và trimui/assets_brickpro (v1.0.0-20260626 cung cấp thư mục Apps, Emus, RetroArch, Roms cho thẻ nhớ FAT32).",
+      en: "Official release packages from trimui/firmware_brickpro (v1.1.1-20260717 fixing LCD screen offset and joystick sensitivity) and trimui/assets_brickpro (v1.0.0-20260626 providing Apps, Emus, RetroArch, and Roms SD card base structure).",
+    },
+    category: "system",
+    tags: ["stock-os", "firmware", "tg4040", "brick-pro", "recovery", "trimui"],
+    thumbnail: {
+      id: "stock-os-thumb",
+      src: "/images/guides/stock-os-brickpro.svg",
+      alt: {
+        vi: "Gói cài đặt Stock OS chính thức cho TrimUI Brick Pro TG4040",
+        en: "Official TrimUI Brick Pro TG4040 Stock OS packages",
+      },
+      accentVariant: "bar",
+      accentSize: "lg",
+    },
+    screenshots: [
+      {
+        id: "stock-shot-1",
+        src: "/images/guides/stock-os-brickpro.svg",
+        alt: {
+          vi: "Thông số Firmware v1.1.1-20260717 và SD Base v1.0.0-20260626",
+          en: "Firmware v1.1.1-20260717 & SD Base v1.0.0-20260626 overview",
+        },
+        caption: {
+          vi: "Bộ gói cài lại Stock OS chuẩn cho mã máy TG4040",
+          en: "Complete Stock OS recovery and SD base packages for TG4040",
+        },
+        accentVariant: "bar",
+        accentSize: "lg",
+      },
+    ],
+    platform: ["stock-os"],
+    platformLabel: {
+      vi: "TrimUI Brick Pro (TG4040)",
+      en: "TrimUI Brick Pro (TG4040)",
+    },
+    version: "1.1.1-20260717",
+    fileSize: "127.1 MB",
+    developer: "TrimUI Official",
+    releaseDate: "2026-07-18",
+    lastUpdated: "2026-11-24",
+    downloadLinks: [
+      {
+        id: "brickpro-fw-awimg",
+        label: {
+          vi: "Firmware .awimg (v1.1.1)",
+          en: "Firmware .awimg (v1.1.1)",
+        },
+        url: "https://github.com/trimui/firmware_brickpro/releases/download/v1.1.1-20260717/trimui_tg4040_20260717_v1.1.1.7z",
+        isPlaceholder: false,
+        isPrimary: true,
+        fileName: "trimui_tg4040_20260717_v1.1.1.7z",
+        manualVerificationStatus: "verified",
+      },
+      {
+        id: "brickpro-sd-recovery",
+        label: {
+          vi: "SD Recovery .img (v1.1.1)",
+          en: "SD Recovery .img (v1.1.1)",
+        },
+        url: "https://github.com/trimui/firmware_brickpro/releases/download/v1.1.1-20260717/sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z",
+        isPlaceholder: false,
+        isPrimary: false,
+        fileName: "sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z",
+        manualVerificationStatus: "verified",
+      },
+      {
+        id: "brickpro-sd-base",
+        label: {
+          vi: "SD Base Assets (20260626)",
+          en: "SD Base Assets (20260626)",
+        },
+        url: "https://github.com/trimui/assets_brickpro/releases/download/v1.0.0-20260626/trimui_brick_pro_tg4040_sd_base_20260626.7z",
+        isPlaceholder: false,
+        isPrimary: false,
+        fileName: "trimui_brick_pro_tg4040_sd_base_20260626.7z",
+        manualVerificationStatus: "verified",
+      },
+    ],
+    installationInstructions: [
+      {
+        stepNumber: "01",
+        description: {
+          vi: "Format thẻ nhớ sang FAT32, giải nén trimui_tg4040_20260717_v1.1.1.7z và chép file .awimg ra thư mục gốc thẻ.",
+          en: "Format your SD card as FAT32, extract trimui_tg4040_20260717_v1.1.1.7z, and copy the .awimg file to the SD root.",
+        },
+      },
+      {
+        stepNumber: "02",
+        description: {
+          vi: "Tắt hẳn máy, nhấn giữ Volume - và Power đến khi hiện thanh tiến trình màu xanh lá để flash firmware.",
+          en: "Power off completely, hold Volume Down + Power until the green progress bar appears to flash firmware.",
+        },
+      },
+      {
+        stepNumber: "03",
+        description: {
+          vi: "Xóa file .awimg rồi giải nén trimui_brick_pro_tg4040_sd_base_20260626.7z vào gốc thẻ FAT32.",
+          en: "Delete the .awimg file and extract trimui_brick_pro_tg4040_sd_base_20260626.7z to the FAT32 SD root.",
+        },
+      },
+    ],
+    installationNote: {
+      vi: "Chỉ dùng cho TrimUI Brick Pro (TG4040). Nếu máy brick không vào được flash .awimg, dùng gói sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z.",
+      en: "Strictly for TrimUI Brick Pro (TG4040). Use sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z onto a spare SD card if unbricking.",
+    },
+    features: [
+      {
+        title: { vi: "Sửa lệch màn hình LCD", en: "Fix LCD Screen Offset" },
+        description: {
+          vi: "Bản v1.1.1-20260717 khắc phục lỗi hiển thị lệch khung trên LCD Brick Pro.",
+          en: "Firmware v1.1.1-20260717 resolves LCD display offset issues.",
+        },
+      },
+      {
+        title: { vi: "Tối ưu độ nhạy Joystick", en: "Joystick Sensitivity Fix" },
+        description: {
+          vi: "Cân chỉnh lại phản hồi cần analog trong hệ điều hành gốc.",
+          en: "Improves analog stick calibration and sensitivity response.",
+        },
+      },
+      {
+        title: { vi: "Đủ gói SD Base & Recovery", en: "Full Recovery & SD Base" },
+        description: {
+          vi: "Tích hợp sẵn liên kết chính thức cho cả cập nhật .awimg, SD Base và SD Recovery.",
+          en: "Direct official release assets for .awimg, SD Base, and SD Recovery.",
+        },
+      },
+    ],
+    systemRequirements: {
+      minimum: {
+        os: {
+          vi: "TrimUI Brick Pro (TG4040)",
+          en: "TrimUI Brick Pro (TG4040)",
+        },
+        processor: "TG4040 SoC",
+        memory: "Thẻ nhớ FAT32",
+        storage: "~600 MB trống",
+      },
+    },
+    faq: [],
+    featured: true,
+    popular: true,
+    popularityScore: 92,
+    editorialBadge: {
+      vi: "Official · TG4040",
+      en: "Official · TG4040",
+    },
+    status: "published",
+    relatedGuideSlugs: ["huong-dan-cai-lai-stock-os-trimui-brick-pro"],
+    relatedResourceSlugs: ["nt-theme", "nx-redux-handheld"],
+    translations: {
+      vi: {
+        title: "TrimUI Brick Pro Stock OS (TG4040)",
+        description:
+          "Firmware gốc (.awimg), SD Recovery (.img) và gói dữ liệu thẻ nhớ nền (SD Base) chính thức cho TrimUI Brick Pro TG4040.",
+        content: "Tổng hợp firmware và SD base chính thức cho TrimUI Brick Pro.",
+        complete: true,
+      },
+      en: {
+        title: "TrimUI Brick Pro Stock OS (TG4040)",
+        description:
+          "Official Stock OS firmware (.awimg), SD Recovery (.img), and SD Base assets package for TrimUI Brick Pro (TG4040).",
+        content: "Official firmware and SD base package for TrimUI Brick Pro.",
         complete: true,
       },
     },

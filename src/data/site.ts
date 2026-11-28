@@ -20,6 +20,26 @@ export const MONTHLY_PICKS: MonthlyPick[] = [
       en: "9 custom themes & WiFi OTA for TrimUI Brick Pro (Stock OS)",
     },
   },
+  {
+    index: "02",
+    slug: "nx-redux-handheld",
+    section: "software",
+    title: "NX Redux",
+    note: {
+      vi: "custom firmware gọn nhẹ, hỗ trợ OTA & PortMaster",
+      en: "clean pick-up-and-play CFW with OTA & PortMaster",
+    },
+  },
+  {
+    index: "03",
+    slug: "trimui-brick-pro-stock-os",
+    section: "software",
+    title: "TrimUI Brick Pro Stock OS",
+    note: {
+      vi: "firmware gốc v1.1.1 & gói SD Base TG4040",
+      en: "official v1.1.1 firmware & TG4040 SD Base assets",
+    },
+  },
 ];
 
 export const ADMIN_RECENT_ACTIVITIES: AdminActivityItem[] = [

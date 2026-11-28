@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#171717" />
+  <rect x="72" y="72" width="1056" height="756" fill="#111111" stroke="#292929" stroke-width="2" />
+  <rect x="120" y="120" width="160" height="16" fill="#c6ff4d" />
+  <text x="120" y="210" fill="#f2f0eb" font-family="monospace" font-size="56" font-weight="700">TRIMUI BRICK PRO</text>
+  <text x="120" y="270" fill="#c6ff4d" font-family="monospace" font-size="32" font-weight="600">STOCK OS · TG4040 · v1.1.1-20260717</text>
+  <line x1="120" y1="330" x2="1080" y2="330" stroke="#292929" stroke-width="2" />
+  <rect x="120" y="380" width="450" height="180" fill="#090909" stroke="#292929" stroke-width="2" />
+  <text x="150" y="435" fill="#c6ff4d" font-family="monospace" font-size="22">01 · FIRMWARE (.AWIMG / SD RECOVERY)</text>
+  <text x="150" y="485" fill="#999999" font-family="monospace" font-size="20">trimui_tg4040_20260717_v1.1.1.7z</text>
+  <text x="150" y="520" fill="#999999" font-family="monospace" font-size="20">sd_recovery_tg4040_brick_pro...7z</text>
+  <rect x="610" y="380" width="470" height="180" fill="#090909" stroke="#292929" stroke-width="2" />
+  <text x="640" y="435" fill="#c6ff4d" font-family="monospace" font-size="22">02 · SD BASE ASSETS PACKAGE</text>
+  <text x="640" y="485" fill="#999999" font-family="monospace" font-size="20">trimui_brick_pro_tg4040_sd_base</text>
+  <text x="640" y="520" fill="#999999" font-family="monospace" font-size="20">FAT32 Root: Apps / Emus / Roms</text>
+  <rect x="120" y="610" width="960" height="140" fill="#1a1600" stroke="#5a4a00" stroke-width="2" />
+  <text x="155" y="670" fill="#e8d98a" font-family="monospace" font-size="24" font-weight="600">FLASH: VOL (-) + POWER  ·  RECOVERY: .IMG -> SD CARD</text>
+  <text x="155" y="715" fill="#e8d98a" font-family="monospace" font-size="20">TG4040 ONLY — Do not mix with TG3040 / TG5040 packages</text>
+</svg>
