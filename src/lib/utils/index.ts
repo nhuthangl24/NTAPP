@@ -111,6 +111,7 @@ export function getPlatformDisplayList(
 ): string {
   const labels: Record<PlatformKey, LocalizedText> = {
     "stock-os": { vi: "Stock OS", en: "Stock OS" },
+    "custom-os": { vi: "Custom OS", en: "Custom OS" },
     windows: { vi: "Windows", en: "Windows" },
     macos: { vi: "macOS", en: "macOS" },
     android: { vi: "Android", en: "Android" },

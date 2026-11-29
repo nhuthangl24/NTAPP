@@ -8,10 +8,7 @@ import {
 } from "firebase/firestore/lite";
 import { GUIDE_ITEMS } from "@/data/guides";
 import { SOFTWARE_ITEMS } from "@/data/software";
-import {
-  ALLOWED_ADMIN_EMAIL,
-  isAuthorizedAdminUser,
-} from "@/lib/firebase/admin-auth";
+import { isAuthorizedAdminUser } from "@/lib/firebase/admin-auth";
 import {
   getFirebaseClientAuth,
   getFirestoreDb,
@@ -29,7 +26,7 @@ function assertAuthorizedAdmin(): void {
   const currentUser = getFirebaseClientAuth().currentUser;
   if (!isAuthorizedAdminUser(currentUser)) {
     throw new Error(
-      `Unauthorized: Chỉ Gmail ${ALLOWED_ADMIN_EMAIL} mới được phép thay đổi dữ liệu Admin.`
+      "Unauthorized: Tài khoản hiện tại không có quyền chỉnh sửa dữ liệu Admin."
     );
   }
 }

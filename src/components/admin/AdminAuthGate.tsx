@@ -5,7 +5,6 @@ import { Lock, LogIn, ShieldAlert } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import {
-  ALLOWED_ADMIN_EMAIL,
   signInAdminWithEmail,
   signInAdminWithGoogle,
 } from "@/lib/firebase/admin-auth";
@@ -27,7 +26,7 @@ export function AdminAuthGate({
   const locale = (useLocale() === "en" ? "en" : "vi") as "vi" | "en";
 
   const [showEmailForm, setShowEmailForm] = useState(false);
-  const [email, setEmail] = useState(ALLOWED_ADMIN_EMAIL);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -76,17 +75,8 @@ export function AdminAuthGate({
         {t("restrictedTitle")}
       </h2>
       <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-        {t("restrictedDesc", { email: ALLOWED_ADMIN_EMAIL })}
+        {t("restrictedDesc")}
       </p>
-
-      <div className="mt-5 border border-hairline bg-canvas px-3.5 py-2.5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-subtle">
-          {t("allowedEmailLabel")}
-        </p>
-        <p className="mt-1 font-mono text-xs font-medium text-accent-text">
-          {ALLOWED_ADMIN_EMAIL}
-        </p>
-      </div>
 
       {!configured ? (
         <div className="mt-4 border border-amber-border bg-amber-bg p-3 text-xs text-amber-text">

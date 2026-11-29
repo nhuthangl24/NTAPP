@@ -29,6 +29,7 @@ interface AdminEditClientProps {
 
 const ALL_PLATFORMS: PlatformKey[] = [
   "stock-os",
+  "custom-os",
   "windows",
   "macos",
   "android",

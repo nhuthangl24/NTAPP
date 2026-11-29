@@ -4,6 +4,7 @@ export type ResourceSection = "software" | "tools" | "games";
 
 export type PlatformKey =
   | "stock-os"
+  | "custom-os"
   | "windows"
   | "macos"
   | "android"

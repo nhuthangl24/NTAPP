@@ -29,13 +29,13 @@ export function formatAdminUnauthorizedMessage(
 
   if (unverified) {
     return locale === "vi"
-      ? `${shownEmail} chưa được xác minh email. Vui lòng đăng nhập bằng Google Gmail ${ALLOWED_ADMIN_EMAIL}.`
-      : `${shownEmail} is not email-verified. Please sign in with Google (${ALLOWED_ADMIN_EMAIL}).`;
+      ? `${shownEmail} chưa được xác minh email. Vui lòng đăng nhập bằng tài khoản Google quản trị.`
+      : `${shownEmail} is not email-verified. Please sign in with the authorized Google account.`;
   }
 
   return locale === "vi"
-    ? `${shownEmail} không có quyền truy cập Admin. Chỉ Gmail ${ALLOWED_ADMIN_EMAIL} mới được phép vào.`
-    : `${shownEmail} is not authorized to access Admin. Only ${ALLOWED_ADMIN_EMAIL} is allowed.`;
+    ? `${shownEmail} không có quyền truy cập khu vực quản trị.`
+    : `${shownEmail} is not authorized to access the admin area.`;
 }
 
 async function ensureAuthorizedCredential(
@@ -58,7 +58,6 @@ export async function signInAdminWithGoogle(locale: "vi" | "en"): Promise<User> 
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({
     prompt: "select_account",
-    login_hint: ALLOWED_ADMIN_EMAIL,
   });
   const credential = await signInWithPopup(auth, provider);
   return ensureAuthorizedCredential(credential.user, locale);
