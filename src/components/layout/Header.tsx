@@ -7,7 +7,6 @@ import { MAIN_NAV_ITEMS, SITE_CONFIG } from "@/config/site";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
 import { useSearchModal } from "@/components/search/SearchProvider";
-import { Badge } from "@/components/ui/Badge";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -77,10 +76,6 @@ export function Header() {
 
           <ThemeToggle />
 
-          <Badge variant="pill" className="hidden sm:inline-flex">
-            {t("freeBadge")}
-          </Badge>
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -117,9 +112,6 @@ export function Header() {
                 </Link>
               );
             })}
-            <div className="pt-1">
-              <Badge variant="pill">{t("freeBadge")}</Badge>
-            </div>
           </nav>
         </div>
       ) : null}
