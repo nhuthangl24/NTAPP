@@ -128,6 +128,49 @@ function normalizeResourceDoc(id: string, raw: Record<string, unknown>): Resourc
   };
 }
 
+const LOCAL_RELEASE_BY_SLUG = new Map(
+  LOCAL_FALLBACK_RESOURCES.map((item) => [item.slug, item])
+);
+
+function parseVersionSegments(version: string): number[] {
+  return version
+    .split(/[^0-9]+/)
+    .filter(Boolean)
+    .map((part) => Number.parseInt(part, 10) || 0);
+}
+
+function compareReleaseVersions(a: string, b: string): number {
+  const segA = parseVersionSegments(a);
+  const segB = parseVersionSegments(b);
+  const maxLen = Math.max(segA.length, segB.length);
+  for (let i = 0; i < maxLen; i += 1) {
+    const diff = (segA[i] ?? 0) - (segB[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function overlayNewerBundledRelease(remote: ResourceItem): ResourceItem {
+  const bundled = LOCAL_RELEASE_BY_SLUG.get(remote.slug);
+  if (!bundled) return remote;
+  if (compareReleaseVersions(bundled.version, remote.version) <= 0) {
+    return remote;
+  }
+  return {
+    ...remote,
+    version: bundled.version,
+    fileSize: bundled.fileSize,
+    releaseDate: bundled.releaseDate,
+    lastUpdated: bundled.lastUpdated,
+    downloadLinks: bundled.downloadLinks,
+    editorialBadge: bundled.editorialBadge,
+    installationInstructions: bundled.installationInstructions,
+    description: bundled.description,
+    content: bundled.content,
+    features: bundled.features,
+  };
+}
+
 const fetchAllResources = cache(async (): Promise<ResourceItem[]> => {
   if (!isFirebaseConfigured()) {
     return LOCAL_FALLBACK_RESOURCES;
@@ -137,7 +180,9 @@ const fetchAllResources = cache(async (): Promise<ResourceItem[]> => {
     const db = getFirestoreDb();
     const snapshot = await getDocs(collection(db, NTAPP_COLLECTIONS.resources));
     return snapshot.docs.map((d) =>
-      normalizeResourceDoc(d.id, d.data() as Record<string, unknown>)
+      overlayNewerBundledRelease(
+        normalizeResourceDoc(d.id, d.data() as Record<string, unknown>)
+      )
     );
   } catch (err) {
     console.error("[FirestoreResourceRepository] Failed to read Firestore:", err);

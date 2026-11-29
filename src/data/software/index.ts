@@ -1,4 +1,9 @@
 import type { ResourceItem } from "@/types/catalog";
+import releases from "../releases.json" with { type: "json" };
+
+const ntRelease = releases["nt-theme"];
+const nxRelease = releases["nx-redux-handheld"];
+const stockRelease = releases["trimui-brick-pro-stock-os"];
 
 export const SOFTWARE_ITEMS: ResourceItem[] = [
   {
@@ -7,21 +12,21 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     section: "software",
     title: "NT Theme",
     description: {
-      vi: "Kho Theme trực tuyến, xem trước giao diện, áp dụng/đồng bộ trực tiếp và tự động cập nhật App (OTA) dành riêng cho TrimUI Brick Pro (Stock OS).",
-      en: "Online theme store, live UI preview, direct apply & sync, and built-in OTA updates crafted specifically for TrimUI Brick Pro (Stock OS).",
+      vi: "Kho Theme trực tuyến, xem trước giao diện, tắt/bật Âm thanh Theme (BGM), áp dụng/đồng bộ trực tiếp và tự động cập nhật App (OTA) cho TrimUI Brick Pro (Stock OS).",
+      en: "Online theme store, live UI preview, Theme Audio / BGM controls, direct apply & sync, and built-in WiFi OTA updates for TrimUI Brick Pro (Stock OS).",
     },
     content: {
-      vi: "NT Theme là ứng dụng quản lý và tải Theme trực tuyến dành riêng cho máy chơi game cầm tay TrimUI Brick Pro chạy Stock OS (tg5040 · độ phân giải 1024×768). Ứng dụng cho phép duyệt kho gồm 9 bộ theme tùy biến sẵn, xem trước trực tiếp trước khi cài, áp dụng/gỡ bỏ nhanh trên thẻ nhớ, đồng bộ thư mục chỉ với phím Y và tự động thông báo khi có bản cập nhật mới qua WiFi (OTA).",
-      en: "NT Theme is an online theme store and manager built exclusively for the TrimUI Brick Pro running Stock OS (tg5040 · 1024×768). Browse 9 curated custom themes, preview UI layouts before installing, apply or remove themes straight on your SD card, resync nested folders with a single Y press, and receive automatic WiFi OTA app updates.",
+      vi: `NT Theme (${ntRelease.tag}) là ứng dụng quản lý và tải Theme trực tuyến dành riêng cho TrimUI Brick Pro chạy Stock OS (tg5040 · độ phân giải 1024×768). Ứng dụng cho phép duyệt kho gồm 9 bộ theme tùy biến sẵn, xem trước trực tiếp trước khi cài, áp dụng/gỡ bỏ nhanh trên thẻ nhớ, quản lý Âm thanh Theme (tắt nhạc nền BGM hoặc toàn bộ âm thanh không mất dữ liệu gốc), đồng bộ thư mục chỉ với phím Y và tự động cập nhật OTA qua WiFi.`,
+      en: `NT Theme (${ntRelease.tag}) is an online theme store and manager built exclusively for TrimUI Brick Pro running Stock OS (tg5040 · 1024×768). Browse 9 curated custom themes, preview UI layouts live, apply or remove themes on your SD card, mute Theme BGM/Audio non-destructively (keeping original backups and auto-applying to newly downloaded themes), resync nested folders with Y, and update automatically via WiFi OTA.`,
     },
     category: "utilities",
-    tags: ["trimui", "brick-pro", "stock-os", "themes", "ota", "tg5040"],
+    tags: ["trimui", "brick-pro", "stock-os", "themes", "ota", "tg5040", "bgm"],
     thumbnail: {
       id: "nt-theme-thumb",
       src: "/images/nt-theme/01-kho-theme.png",
       alt: {
-        vi: "Giao diện Kho Theme của ứng dụng NT Theme v1.3.3 trên TrimUI Brick Pro",
-        en: "NT Theme v1.3.3 Theme Store interface on TrimUI Brick Pro",
+        vi: `Giao diện Kho Theme của ứng dụng NT Theme ${ntRelease.tag} trên TrimUI Brick Pro`,
+        en: `NT Theme ${ntRelease.tag} Theme Store interface on TrimUI Brick Pro`,
       },
       accentVariant: "square",
       accentSize: "lg",
@@ -117,31 +122,31 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       vi: "TrimUI Brick Pro (Stock OS)",
       en: "TrimUI Brick Pro (Stock OS)",
     },
-    version: "1.3.3",
-    fileSize: "5.57 MB",
+    version: ntRelease.version,
+    fileSize: ntRelease.fileSize,
     developer: "nhuthangl24",
-    releaseDate: "2026-11-28",
-    lastUpdated: "2026-11-28",
+    releaseDate: ntRelease.releaseDate,
+    lastUpdated: ntRelease.releaseDate,
     downloadLinks: [
       {
-        id: "nt-theme-zip-v133",
+        id: "nt-theme-zip-latest",
         label: {
-          vi: "GitHub Release",
-          en: "GitHub Release",
+          vi: `GitHub Release (${ntRelease.tag})`,
+          en: `GitHub Release (${ntRelease.tag})`,
         },
-        url: "https://github.com/nhuthangl24/NT-Theme/releases/download/v1.3.3/NT_Theme_v1.3.3_StockOS.zip",
+        url: ntRelease.downloadUrl,
         isPlaceholder: false,
         isPrimary: true,
-        fileName: "NT_Theme_v1.3.3_StockOS.zip",
+        fileName: ntRelease.fileName,
         manualVerificationStatus: "verified",
       },
       {
         id: "nt-theme-release-page",
         label: {
-          vi: "Trang phát hành v1.3.3",
-          en: "Release v1.3.3 Page",
+          vi: `Trang phát hành ${ntRelease.tag}`,
+          en: `Release ${ntRelease.tag} Page`,
         },
-        url: "https://github.com/nhuthangl24/NT-Theme/releases/tag/v1.3.3",
+        url: ntRelease.releasePageUrl,
         isPlaceholder: false,
         isPrimary: false,
         manualVerificationStatus: "verified",
@@ -152,7 +157,7 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
           vi: "GitHub Repository",
           en: "GitHub Repository",
         },
-        url: "https://github.com/nhuthangl24/NT-Theme",
+        url: `https://github.com/${ntRelease.repo}`,
         isPlaceholder: false,
         isPrimary: false,
         manualVerificationStatus: "verified",
@@ -162,8 +167,8 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       {
         stepNumber: "01",
         description: {
-          vi: "Tải tệp NT_Theme_v1.3.3_StockOS.zip trực tiếp từ mục GitHub Release ở cột bên phải.",
-          en: "Download NT_Theme_v1.3.3_StockOS.zip from the verified GitHub Release link on the right.",
+          vi: `Tải tệp ${ntRelease.fileName} (${ntRelease.fileSize}) trực tiếp từ mục GitHub Release ở cột bên phải.`,
+          en: `Download ${ntRelease.fileName} (${ntRelease.fileSize}) from the verified GitHub Release link on the right.`,
         },
       },
       {
@@ -183,6 +188,13 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       {
         stepNumber: "04",
         description: {
+          vi: "Vào Cài đặt (START) → Âm thanh Theme để tắt nhạc nền BGM hoặc toàn bộ âm thanh trên mọi theme (hệ thống tự sao lưu nhạc gốc để bật lại bất kỳ lúc nào & tự áp dụng cho theme tải mới).",
+          en: "Open Settings (START) → Theme Audio to mute background BGM or all UI audio non-destructively (keeps original audio backups and auto-applies to newly downloaded themes).",
+        },
+      },
+      {
+        stepNumber: "05",
+        description: {
           vi: "Điều khiển: D-Pad chọn mục, A cài/áp dụng, B quay lại, X gỡ theme, Y đồng bộ thẻ nhớ & làm mới kho, L1/R1 đổi tab, SELECT đảo A/B, START mở Cài đặt & OTA, MENU thoát.",
           en: "Controls: D-Pad navigates, A installs/applies, B goes back, X uninstalls, Y syncs SD card & refreshes store, L1/R1 switches tabs, SELECT swaps A/B, START opens Settings & OTA, MENU exits.",
         },
@@ -194,10 +206,10 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     },
     features: [
       {
-        title: { vi: "Kho 9 bộ Theme có sẵn", en: "9 Curated Themes" },
+        title: { vi: "Âm thanh Theme & Kho 9 Theme", en: "Theme Audio & 9 Themes" },
         description: {
-          vi: "Argentina Campeon, Messi GOAT 10, Messi Inter Miami, T1 Bard Keria, T1 Dynasty, T1 Faker, T1 Keria, Viet Nam Pride và NT Cyber Neon.",
-          en: "Includes Argentina Campeon, Messi GOAT 10, Messi Inter Miami, T1 Bard Keria, T1 Dynasty, T1 Faker, T1 Keria, Viet Nam Pride, and NT Cyber Neon.",
+          vi: "Tắt BGM/âm thanh trên mọi theme không mất file gốc (Cài đặt > Âm thanh Theme) & 9 theme cài sẵn.",
+          en: "Mute BGM or all theme sound non-destructively (Settings > Theme Audio) across 9 curated themes.",
         },
       },
       {
@@ -223,7 +235,7 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
         },
         processor: "Allwinner A133P / tg5040 (1024×768)",
         memory: "Stock OS RAM",
-        storage: "~6 MB + dung lượng theme",
+        storage: "~14 MB + dung lượng theme",
       },
     },
     faq: [
@@ -262,8 +274,8 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     popular: true,
     popularityScore: 100,
     editorialBadge: {
-      vi: "TrimUI Brick Pro · v1.3.3",
-      en: "TrimUI Brick Pro · v1.3.3",
+      vi: `TrimUI Brick Pro · ${ntRelease.tag}`,
+      en: `TrimUI Brick Pro · ${ntRelease.tag}`,
     },
     status: "published",
     relatedGuideSlugs: ["huong-dan-cai-dat-va-su-dung-nt-theme"],
@@ -333,58 +345,58 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       vi: "Custom OS · TrimUI Brick / Brick Pro / Smart Pro",
       en: "Custom OS · TrimUI Brick / Brick Pro / Smart Pro",
     },
-    version: "2.5.1",
-    fileSize: "219.6 MB",
+    version: nxRelease.version,
+    fileSize: nxRelease.fileSize,
     developer: "nx-redux",
-    releaseDate: "2026-11-07",
-    lastUpdated: "2026-11-07",
+    releaseDate: nxRelease.releaseDate,
+    lastUpdated: nxRelease.releaseDate,
     downloadLinks: [
       {
-        id: "nx-brickpro-v251",
+        id: "nx-brickpro-latest",
         label: {
-          vi: "Brick Pro (v2.5.1)",
-          en: "Brick Pro (v2.5.1)",
+          vi: `Brick Pro (${nxRelease.tag})`,
+          en: `Brick Pro (${nxRelease.tag})`,
         },
-        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-brickpro.zip",
+        url: nxRelease.assets.brickpro.downloadUrl,
         isPlaceholder: false,
         isPrimary: true,
-        fileName: "NXRedux-v2.5.1-brickpro.zip",
+        fileName: nxRelease.assets.brickpro.fileName,
         manualVerificationStatus: "verified",
       },
       {
-        id: "nx-brick-v251",
+        id: "nx-brick-latest",
         label: {
           vi: "Brick / Brick Hammer",
           en: "Brick / Brick Hammer",
         },
-        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-brick.zip",
+        url: nxRelease.assets.brick.downloadUrl,
         isPlaceholder: false,
         isPrimary: false,
-        fileName: "NXRedux-v2.5.1-brick.zip",
+        fileName: nxRelease.assets.brick.fileName,
         manualVerificationStatus: "verified",
       },
       {
-        id: "nx-smartpros-v251",
+        id: "nx-smartpros-latest",
         label: {
           vi: "Smart Pro S",
           en: "Smart Pro S",
         },
-        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-smartpros.zip",
+        url: nxRelease.assets.smartpros.downloadUrl,
         isPlaceholder: false,
         isPrimary: false,
-        fileName: "NXRedux-v2.5.1-smartpros.zip",
+        fileName: nxRelease.assets.smartpros.fileName,
         manualVerificationStatus: "verified",
       },
       {
-        id: "nx-smartpro-v251",
+        id: "nx-smartpro-latest",
         label: {
           vi: "Smart Pro",
           en: "Smart Pro",
         },
-        url: "https://github.com/nx-redux/nx-handheld/releases/download/v2.5.1/NXRedux-v2.5.1-smartpro.zip",
+        url: nxRelease.assets.smartpro.downloadUrl,
         isPlaceholder: false,
         isPrimary: false,
-        fileName: "NXRedux-v2.5.1-smartpro.zip",
+        fileName: nxRelease.assets.smartpro.fileName,
         manualVerificationStatus: "verified",
       },
     ],
@@ -530,8 +542,8 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     popular: true,
     popularityScore: 95,
     editorialBadge: {
-      vi: "Custom OS · v2.5.1",
-      en: "Custom OS · v2.5.1",
+      vi: `Custom OS · ${nxRelease.tag}`,
+      en: `Custom OS · ${nxRelease.tag}`,
     },
     status: "published",
     relatedGuideSlugs: ["huong-dan-cai-dat-nx-redux-trimui"],
@@ -599,46 +611,46 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
       vi: "Stock OS · TrimUI Brick Pro (TG4040)",
       en: "Stock OS · TrimUI Brick Pro (TG4040)",
     },
-    version: "1.1.1-20260717",
-    fileSize: "127.1 MB",
+    version: stockRelease.version,
+    fileSize: stockRelease.fileSize,
     developer: "TrimUI Official",
-    releaseDate: "2026-07-18",
+    releaseDate: stockRelease.releaseDate,
     lastUpdated: "2026-11-24",
     downloadLinks: [
       {
         id: "brickpro-fw-awimg",
         label: {
-          vi: "Firmware .awimg (v1.1.1)",
-          en: "Firmware .awimg (v1.1.1)",
+          vi: `Firmware .awimg (${stockRelease.firmwareTag})`,
+          en: `Firmware .awimg (${stockRelease.firmwareTag})`,
         },
-        url: "https://github.com/trimui/firmware_brickpro/releases/download/v1.1.1-20260717/trimui_tg4040_20260717_v1.1.1.7z",
+        url: stockRelease.awimg.downloadUrl,
         isPlaceholder: false,
         isPrimary: true,
-        fileName: "trimui_tg4040_20260717_v1.1.1.7z",
+        fileName: stockRelease.awimg.fileName,
         manualVerificationStatus: "verified",
       },
       {
         id: "brickpro-sd-recovery",
         label: {
-          vi: "SD Recovery .img (v1.1.1)",
-          en: "SD Recovery .img (v1.1.1)",
+          vi: `SD Recovery .img (${stockRelease.firmwareTag})`,
+          en: `SD Recovery .img (${stockRelease.firmwareTag})`,
         },
-        url: "https://github.com/trimui/firmware_brickpro/releases/download/v1.1.1-20260717/sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z",
+        url: stockRelease.sdRecovery.downloadUrl,
         isPlaceholder: false,
         isPrimary: false,
-        fileName: "sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z",
+        fileName: stockRelease.sdRecovery.fileName,
         manualVerificationStatus: "verified",
       },
       {
         id: "brickpro-sd-base",
         label: {
-          vi: "SD Base Assets (20260626)",
-          en: "SD Base Assets (20260626)",
+          vi: `SD Base Assets (${stockRelease.assetsTag})`,
+          en: `SD Base Assets (${stockRelease.assetsTag})`,
         },
-        url: "https://github.com/trimui/assets_brickpro/releases/download/v1.0.0-20260626/trimui_brick_pro_tg4040_sd_base_20260626.7z",
+        url: stockRelease.sdBase.downloadUrl,
         isPlaceholder: false,
         isPrimary: false,
-        fileName: "trimui_brick_pro_tg4040_sd_base_20260626.7z",
+        fileName: stockRelease.sdBase.fileName,
         manualVerificationStatus: "verified",
       },
     ],

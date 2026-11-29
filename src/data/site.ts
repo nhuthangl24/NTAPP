@@ -46,16 +46,16 @@ export const ADMIN_RECENT_ACTIVITIES: AdminActivityItem[] = [
   {
     id: "act-1",
     title: {
-      vi: "Phát hành NT Theme v1.3.3 (Stock OS)",
-      en: "Published NT Theme v1.3.3 (Stock OS)",
+      vi: "Phát hành NT Theme v1.3.4 (Âm thanh Theme / BGM)",
+      en: "Published NT Theme v1.3.4 (Theme Audio / BGM)",
     },
-    dateLabel: "28/11",
+    dateLabel: "29/11",
   },
   {
     id: "act-2",
     title: {
-      vi: "Cập nhật 6 ảnh chụp giao diện thực tế",
-      en: "Added 6 real UI preview screenshots",
+      vi: "Cập nhật NX Redux v2.5.1 & TrimUI Stock OS TG4040",
+      en: "Added NX Redux v2.5.1 & TrimUI Stock OS TG4040",
     },
     dateLabel: "28/11",
   },

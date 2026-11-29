@@ -93,6 +93,17 @@ function normalizeGuideDoc(id: string, raw: Record<string, unknown>): GuideItem 
   };
 }
 
+const LOCAL_GUIDE_BY_SLUG = new Map(GUIDE_ITEMS.map((g) => [g.slug, g]));
+
+function overlayNewerBundledGuide(remote: GuideItem): GuideItem {
+  const bundled = LOCAL_GUIDE_BY_SLUG.get(remote.slug);
+  if (!bundled) return remote;
+  if (new Date(bundled.updatedAt).getTime() <= new Date(remote.updatedAt).getTime()) {
+    return remote;
+  }
+  return bundled;
+}
+
 const fetchAllGuides = cache(async (): Promise<GuideItem[]> => {
   if (!isFirebaseConfigured()) {
     return GUIDE_ITEMS;
@@ -102,7 +113,9 @@ const fetchAllGuides = cache(async (): Promise<GuideItem[]> => {
     const db = getFirestoreDb();
     const snapshot = await getDocs(collection(db, NTAPP_COLLECTIONS.guides));
     return snapshot.docs.map((d) =>
-      normalizeGuideDoc(d.id, d.data() as Record<string, unknown>)
+      overlayNewerBundledGuide(
+        normalizeGuideDoc(d.id, d.data() as Record<string, unknown>)
+      )
     );
   } catch (err) {
     console.error("[FirestoreGuideRepository] Failed to read Firestore:", err);

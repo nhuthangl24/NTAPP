@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync:releases": "node scripts/sync-github-releases.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
