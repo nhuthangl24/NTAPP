@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { InstructionStepList } from "@/components/ui/InstructionStepList";
+import { RichText } from "@/components/ui/RichText";
 import { Link } from "@/lib/i18n/navigation";
 import { resourceRepository } from "@/lib/repositories";
 import { getResourceHref, shouldBypassImageOptimization } from "@/lib/utils";
@@ -67,47 +69,34 @@ export async function GuideContentRenderer({
                 key={`p-${idx}`}
                 className="text-sm leading-7 text-ink/85"
               >
-                {block.text}
+                <RichText text={block.text} />
               </p>
             );
 
           case "steps":
-            return (
-              <ol
-                key={`steps-${idx}`}
-                className="divide-y divide-hairline border-t border-b border-hairline"
-              >
-                {block.items.map((step) => (
-                  <li
-                    key={step.number}
-                    className="flex items-start gap-4 py-3.5 text-sm"
-                  >
-                    <span className="font-mono text-xs font-semibold text-accent-text">
-                      {step.number}
-                    </span>
-                    <span className="text-ink">{step.text}</span>
-                  </li>
-                ))}
-              </ol>
-            );
+            return <InstructionStepList key={`steps-${idx}`} steps={block.items} />;
 
           case "list":
             return block.ordered ? (
               <ol
                 key={`list-${idx}`}
-                className="list-decimal space-y-2 pl-5 text-sm text-ink/85"
+                className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink/85"
               >
                 {block.items.map((entry) => (
-                  <li key={entry}>{entry}</li>
+                  <li key={entry}>
+                    <RichText text={entry} />
+                  </li>
                 ))}
               </ol>
             ) : (
               <ul
                 key={`list-${idx}`}
-                className="list-disc space-y-2 pl-5 text-sm text-ink/85"
+                className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/85"
               >
                 {block.items.map((entry) => (
-                  <li key={entry}>{entry}</li>
+                  <li key={entry}>
+                    <RichText text={entry} />
+                  </li>
                 ))}
               </ul>
             );
@@ -131,7 +120,9 @@ export async function GuideContentRenderer({
                 {block.title ? (
                   <p className="mb-1 font-semibold text-ink">{block.title}</p>
                 ) : null}
-                <p>{block.text}</p>
+                <p>
+                  <RichText text={block.text} />
+                </p>
               </div>
             );
 
@@ -144,7 +135,9 @@ export async function GuideContentRenderer({
                 {block.title ? (
                   <p className="mb-1 font-semibold">{block.title}</p>
                 ) : null}
-                <p>{block.text}</p>
+                <p>
+                  <RichText text={block.text} />
+                </p>
               </div>
             );
 

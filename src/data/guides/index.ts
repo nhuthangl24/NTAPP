@@ -70,19 +70,23 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Kiểm tra Stock Firmware hiện tại: vào Settings → System → Device Info trên Stock OS. Nếu phiên bản thấp hơn bảng ở mục 1, hãy flash nâng Stock Firmware trước vì NX Redux phụ thuộc vào thư viện hệ thống mới của TrimUI.",
+              title: "Kiểm tra phiên bản Stock Firmware gốc",
+              text: "Vào `Settings → System → Device Info` trên Stock OS. Nếu thấp hơn bảng ở mục 1, hãy **flash nâng Stock Firmware trước** vì NX Redux phụ thuộc vào thư viện hệ thống mới của TrimUI.",
             },
             {
               number: "02",
-              text: "Chuẩn bị thẻ microSD thương hiệu uy tín (SanDisk, Samsung, Lexar...) và sao lưu toàn bộ Roms/ / Saves/ sang máy tính trước khi format.",
+              title: "Sao lưu dữ liệu trên thẻ microSD",
+              text: "Chuẩn bị thẻ chính hãng (`SanDisk`, `Samsung`, `Lexar`...) và sao lưu toàn bộ `Roms/` và `Saves/` sang máy tính trước khi format.",
             },
             {
               number: "03",
-              text: "Format thẻ sang exFAT (NX Redux khuyên dùng exFAT thay cho FAT32): Trên Windows nhấp chuột phải vào thẻ → Format → File system: exFAT → Allocation unit size: Default → Start. Trên macOS mở Disk Utility → chọn đúng ổ thẻ vật lý → Erase → Format: ExFAT, Scheme: Master Boot Record.",
+              title: "Format thẻ nhớ sang định dạng exFAT",
+              text: "**Windows**: nhấp chuột phải vào thẻ → `Format` → `File system: exFAT` → `Allocation unit size: Default` → **Start**. **macOS**: mở `Disk Utility` → chọn đúng ổ thẻ vật lý → `Erase` → `Format: ExFAT`, `Scheme: Master Boot Record`.",
             },
             {
               number: "04",
-              text: "Tải đúng tệp NXRedux-v2.5.1-<model>.zip khớp chính xác model máy của bạn (ví dụ NXRedux-v2.5.1-brickpro.zip cho TrimUI Brick Pro).",
+              title: "Tải đúng tệp zip theo model máy",
+              text: "Chọn đúng bản `NXRedux-v2.5.1-<model>.zip` khớp phần cứng (`brickpro.zip` cho Brick Pro, `brick.zip` cho Brick/Hammer, `smartpros.zip` cho Smart Pro S, `smartpro.zip` cho Smart Pro).",
             },
           ],
         },
@@ -97,23 +101,28 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Giải nén tệp NXRedux-v2.5.1-<model>.zip vào một thư mục tạm trên máy tính.",
+              title: "Giải nén gói zip ra thư mục tạm",
+              text: "Giải nén tệp `NXRedux-v2.5.1-<model>.zip` vào một thư mục tạm trên máy tính.",
             },
             {
               number: "02",
-              text: "Chọn toàn bộ các thư mục và tệp bên trong thư mục vừa giải nén (gồm trimui/, Bios/, Roms/, Saves/, Tools/, Emus/ và MinUI.zip), rồi copy thẳng vào thư mục gốc (root) của thẻ microSD exFAT.",
+              title: "Chép toàn bộ ra gốc thẻ — giữ nguyên MinUI.zip",
+              text: "Copy toàn bộ bên trong ra thư mục gốc (`root`) của thẻ `exFAT`: gồm `trimui/`, `Bios/`, `Roms/`, `Saves/`, `Tools/`, `Emus/` và `MinUI.zip`. **TUYỆT ĐỐI KHÔNG giải nén `MinUI.zip`.**",
             },
             {
               number: "03",
-              text: "Chép BIOS đúng tên và đúng thư mục con trong Bios/ (ví dụ Bios/GBA/gba_bios.bin, Bios/PS/scph5501.bin) và chép ROM của bạn vào từng thư mục hệ máy tương ứng trong Roms/ (ví dụ Roms/Game Boy Advance (GBA)/).",
+              title: "Chép BIOS và ROM vào đúng thư mục hệ máy",
+              text: "Đặt BIOS đúng tên trong `Bios/` (VD: `Bios/GBA/gba_bios.bin`, `Bios/PS/scph5501.bin`) và chép game vào `Roms/<Hệ máy>/` (VD: `Roms/Game Boy Advance (GBA)/`).",
             },
             {
               number: "04",
-              text: "Bấm Eject an toàn thẻ nhớ trên máy tính, gắn vào máy TrimUI đang tắt hẳn nguồn, sau đó nhấn Power để khởi động.",
+              title: "Eject an toàn và bật máy từ trạng thái tắt hẳn",
+              text: "Bấm **Eject** thẻ nhớ trên PC/Mac, gắn vào máy TrimUI đang tắt hoàn toàn, sau đó nhấn `Power` để khởi động.",
             },
             {
               number: "05",
-              text: "Ở lần boot đầu tiên, hãy kiên nhẫn đợi 1–3 phút để trình cài đặt bung MinUI.zip và chạy thêm bước Extracting / Installing gói nextui.upgrade_bluez.*.pakz nâng cấp Bluetooth stack.",
+              title: "Chờ lần boot đầu nâng cấp Bluetooth stack",
+              text: "Kiên nhẫn đợi **1–3 phút** để hệ thống bung `MinUI.zip` và chạy bước `Extracting / Installing` gói `nextui.upgrade_bluez.*.pakz` — **không tắt nguồn giữa chừng**.",
             },
           ],
         },
@@ -214,19 +223,23 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Check your current Stock Firmware under Settings → System → Device Info. Flash the minimum official Stock Firmware listed above first if older—NX Redux depends on updated system libraries.",
+              title: "Check your current Stock Firmware version",
+              text: "Open `Settings → System → Device Info` on Stock OS. If older than the minimums in Section 1, **flash official Stock Firmware first** because NX Redux depends on updated system libraries.",
             },
             {
               number: "02",
-              text: "Back up existing Roms/ and Saves/ to your PC/Mac before formatting a reliable branded microSD card.",
+              title: "Back up existing card contents",
+              text: "Use a reliable branded microSD card and back up any existing `Roms/` and `Saves/` folders before formatting.",
             },
             {
               number: "03",
-              text: "Format the card to exFAT (recommended by NX Redux over FAT32): on Windows right-click → Format → exFAT; on macOS Disk Utility erase the physical drive as ExFAT with Master Boot Record (MBR).",
+              title: "Format microSD card as exFAT",
+              text: "Format the card to **`exFAT`** (preferred over FAT32): **Windows** right-click → `Format → exFAT`; **macOS** `Disk Utility` erase physical drive as `ExFAT` with `Master Boot Record (MBR)`.",
             },
             {
               number: "04",
-              text: "Download the exact v2.5.1 release zip matching your model (e.g., NXRedux-v2.5.1-brickpro.zip for TrimUI Brick Pro).",
+              title: "Download the model-specific v2.5.1 zip",
+              text: "Pick the exact zip matching your model (for example `NXRedux-v2.5.1-brickpro.zip` for **TrimUI Brick Pro**).",
             },
           ],
         },
@@ -241,23 +254,28 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Extract NXRedux-v2.5.1-<model>.zip into a temporary folder on your computer.",
+              title: "Extract the downloaded zip to a temp folder",
+              text: "Extract `NXRedux-v2.5.1-<model>.zip` into a temporary folder on your computer.",
             },
             {
               number: "02",
-              text: "Copy every extracted folder and file (trimui/, Bios/, Roms/, Saves/, Tools/, Emus/, and MinUI.zip) directly to the root directory of your exFAT SD card.",
+              title: "Copy everything to SD root — keep MinUI.zip zipped",
+              text: "Copy `trimui/`, `Bios/`, `Roms/`, `Saves/`, `Tools/`, `Emus/`, and `MinUI.zip` directly onto your `exFAT` SD card root. **DO NOT extract `MinUI.zip`.**",
             },
             {
               number: "03",
-              text: "Place BIOS files into their exact system subfolder (e.g., Bios/GBA/gba_bios.bin, Bios/PS/scph5501.bin) and copy your ROMs into the matching Roms/<Console>/ folders.",
+              title: "Add BIOS & ROM files to matching subfolders",
+              text: "Copy BIOS files into `Bios/` (e.g., `Bios/GBA/gba_bios.bin`, `Bios/PS/scph5501.bin`) and games into `Roms/<Console>/` (e.g., `Roms/Game Boy Advance (GBA)/`).",
             },
             {
               number: "04",
-              text: "Safely eject the SD card, insert it into your powered-off TrimUI handheld, and press Power.",
+              title: "Safely eject & power on",
+              text: "Safely eject the SD card, insert it into your powered-off TrimUI handheld, and press `Power`.",
             },
             {
               number: "05",
-              text: "Wait 1–3 minutes on first boot while NX Redux unpacks MinUI.zip and runs the one-time Extracting / Installing pass for nextui.upgrade_bluez.*.pakz.",
+              title: "Wait for first-boot & BlueZ upgrade",
+              text: "Wait **1–3 minutes** on initial boot while NX Redux unpacks `MinUI.zip` and runs `Extracting / Installing` for `nextui.upgrade_bluez.*.pakz` — **do not interrupt power**.",
             },
           ],
         },
@@ -445,31 +463,38 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Giải nén trimui_tg4040_20260717_v1.1.1.7z và copy duy nhất tệp .awimg ra thư mục gốc (root) của thẻ microSD FAT32 vừa format (tuyệt đối không để trong thư mục con).",
+              title: "Giải nén và chép file .awimg ra gốc thẻ FAT32",
+              text: "Giải nén `trimui_tg4040_20260717_v1.1.1.7z` và copy **duy nhất** tệp `.awimg` ra thư mục gốc (`root`) của thẻ microSD `FAT32` (tuyệt đối không bỏ vào thư mục con).",
             },
             {
               number: "02",
-              text: "Sạc pin Brick Pro trên 50%, bấm giữ nguồn chọn Power Off để tắt hẳn máy (đợi màn hình và dải đèn LED tắt hoàn toàn).",
+              title: "Sạc pin > 50% và tắt hẳn nguồn máy",
+              text: "Đảm bảo pin **Brick Pro** trên **50%**, bấm giữ nguồn chọn `Power Off` để tắt hẳn (đợi màn hình & dải đèn LED tắt hoàn toàn).",
             },
             {
               number: "03",
-              text: "Cắm thẻ FAT32 vào khe SD trên máy, nhấn giữ đồng thời phím Volume - (giảm âm lượng) và nút Power cho đến khi màn hình hiện Logo kèm thanh tiến trình màu xanh lá chạy thì mới thả tay.",
+              title: "Giữ Volume - + Power để kích hoạt Flash",
+              text: "Cắm thẻ `FAT32` vào máy, nhấn giữ đồng thời phím `Volume -` + `Power` cho đến khi màn hình hiện Logo kèm **thanh tiến trình màu xanh lá** thì mới thả tay.",
             },
             {
               number: "04",
-              text: "Đợi khoảng 2–3 phút để máy flash xong v1.1.1-20260717 và tự reboot. Nếu chưa có SD Base máy có thể báo chưa thấy game — lúc này tắt nguồn máy, rút thẻ cắm lại vào máy tính.",
+              title: "Đợi máy flash xong và khởi động lại",
+              text: "Chờ **2–3 phút** để máy nạp xong `v1.1.1-20260717` và tự reboot. Sau đó tắt hẳn nguồn máy rồi cắm thẻ lại vào PC/Mac.",
             },
             {
               number: "05",
-              text: "XÓA bỏ tệp .awimg khỏi thư mục gốc thẻ nhớ (nếu giữ lại máy có thể kích hoạt nạp firmware hoặc tốn dung lượng thẻ).",
+              title: "XÓA bỏ tệp .awimg khỏi gốc thẻ nhớ",
+              text: "**XÓA** tệp `.awimg` ở thư mục gốc thẻ nhớ (nếu giữ lại máy có thể tự kích hoạt flash lại khi khởi động).",
             },
             {
               number: "06",
-              text: "Giải nén trimui_brick_pro_tg4040_sd_base_20260626.7z trực tiếp vào thư mục gốc thẻ FAT32. Kiểm tra ngay gốc thẻ phải hiện trực tiếp Apps/, Emus/, RetroArch/, Roms/ (không bị lồng trong thư mục cha trimui_brick_pro_tg4040.../).",
+              title: "Giải nén gói SD Base trực tiếp vào gốc thẻ FAT32",
+              text: "Giải nén `trimui_brick_pro_tg4040_sd_base_20260626.7z` thẳng vào gốc thẻ `FAT32` sao cho `Apps/`, `Emus/`, `RetroArch/`, `Roms/` nằm ngoài root (**không lồng thêm thư mục cha**).",
             },
             {
               number: "07",
-              text: "Chép lại ROM & file Save vào đúng thư mục con trong Roms/ và RetroArch/, gắn thẻ vào máy bật nguồn → vào tab Games bấm MENU → Refresh Roms. Kiểm tra phiên bản tại Settings → System → Device Info.",
+              title: "Chép lại ROM/Save & bấm Refresh Roms",
+              text: "Chép lại ROM & Save vào đúng thư mục con, gắn thẻ bật máy → vào tab **Games** bấm `MENU → Refresh Roms` và kiểm tra phiên bản tại `Settings → System → Device Info`.",
             },
           ],
         },
@@ -500,19 +525,23 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Giải nén tệp sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z (~147.1 MB) để lấy file ảnh đĩa đuôi .img bên trong.",
+              title: "Giải nén lấy ảnh đĩa .img",
+              text: "Giải nén tệp `sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z` (**147.1 MB**) để lấy file `.img` bên trong.",
             },
             {
               number: "02",
-              text: "Mở BalenaEtcher, Rufus hoặc Win32DiskImager → chọn file .img vừa giải nén và chọn đúng ổ thẻ microSD phụ → bấm Flash/Write để ghi ảnh phân vùng lên thẻ.",
+              title: "Flash file .img lên thẻ microSD phụ",
+              text: "Mở **BalenaEtcher**, **Rufus** hoặc **Win32DiskImager** → chọn file `.img` và chọn đúng thẻ phụ trống → bấm **Flash / Write**.",
             },
             {
               number: "03",
-              text: "Tắt hẳn nguồn máy (hoặc giữ nguồn 8–10 giây để ngắt cưỡng bức nếu máy đang treo), cắm thẻ Recovery vừa ghi vào rồi bật nguồn bình thường.",
+              title: "Cắm thẻ Recovery vào máy và bật nguồn",
+              text: "Tắt hẳn nguồn (hoặc giữ `Power` **8–10 giây** để ngắt cưỡng bức nếu đang treo), gắn thẻ Recovery rồi bật máy bình thường.",
             },
             {
               number: "04",
-              text: "Chờ quá trình khôi phục tự động hoàn tất và máy báo xong/tắt hoặc vào màn hình khôi phục. Sau đó tắt máy, rút thẻ Recovery ra, cắm thẻ chính đã giải nén SD Base (ở Mục 3 Bước 6) vào để sử dụng Stock OS.",
+              title: "Hoàn tất cứu máy & đổi về thẻ chính SD Base",
+              text: "Đợi quá trình khôi phục eMMC tự chạy xong, sau đó tắt máy, rút thẻ Recovery ra và lắp thẻ chính chứa **SD Base** vào sử dụng bình thường.",
             },
           ],
         },
@@ -594,31 +623,38 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Extract trimui_tg4040_20260717_v1.1.1.7z and copy only the .awimg file directly to the root directory of your freshly formatted FAT32 microSD card.",
+              title: "Copy .awimg to FAT32 SD root",
+              text: "Extract `trimui_tg4040_20260717_v1.1.1.7z` and copy **only** the `.awimg` file directly to your formatted `FAT32` SD card root.",
             },
             {
               number: "02",
-              text: "Ensure battery is above 50% and fully Power Off the handheld (not Sleep mode—wait until screen and LEDs go completely dark).",
+              title: "Charge > 50% & fully power off",
+              text: "Ensure battery is above **50%** and run a full **Power Off** (not Sleep — wait until screen & LEDs turn completely dark).",
             },
             {
               number: "03",
-              text: "Insert the FAT32 card, hold Volume Down (-) + Power together until the logo and green flashing progress bar appear, then release both buttons.",
+              title: "Hold Volume Down + Power to flash",
+              text: "Insert the `FAT32` card, hold `Volume -` + `Power` together until the logo and **green flashing progress bar** appear, then release.",
             },
             {
               number: "04",
-              text: "Wait 2–3 minutes while internal eMMC flashes v1.1.1-20260717 and reboots automatically. Power off the device again and reconnect the card to your computer.",
+              title: "Wait for reboot & reconnect card",
+              text: "Wait **2–3 minutes** for eMMC flashing (`v1.1.1-20260717`) and automatic reboot, then power off and plug the card back into your computer.",
             },
             {
               number: "05",
-              text: "DELETE the .awimg file from the FAT32 SD root so it does not re-trigger on future boots or waste space.",
+              title: "DELETE the .awimg file from SD root",
+              text: "**DELETE** `.awimg` from the `FAT32` SD root so it won't re-trigger on future startups or consume space.",
             },
             {
               number: "06",
-              text: "Extract trimui_brick_pro_tg4040_sd_base_20260626.7z directly into the FAT32 SD root so Apps/, Emus/, RetroArch/, Roms/, and Themes/ sit at top level without an extra wrapper directory.",
+              title: "Extract SD Base straight to FAT32 root",
+              text: "Extract `trimui_brick_pro_tg4040_sd_base_20260626.7z` directly into `FAT32` root so `Apps/`, `Emus/`, `RetroArch/`, `Roms/`, and `Themes/` sit at top level (**no wrapper folder**).",
             },
             {
               number: "07",
-              text: "Restore your backed-up ROMs and saves, insert the card, boot into Stock OS, open Games and run MENU → Refresh Roms. Verify v1.1.1-20260717 under Settings → System → Device Info.",
+              title: "Restore ROMs & run Refresh Roms",
+              text: "Restore backed-up ROMs and saves, boot into Stock OS, open **Games** and press `MENU → Refresh Roms`, then verify `v1.1.1-20260717` under `Settings → System → Device Info`.",
             },
           ],
         },
@@ -649,19 +685,23 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Extract sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z (~147.1 MB) to obtain the raw .img file.",
+              title: "Extract the raw .img recovery image",
+              text: "Extract `sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z` (**147.1 MB**) to get the `.img` disk image.",
             },
             {
               number: "02",
-              text: "Flash the .img directly onto your spare microSD card with BalenaEtcher, Rufus, or Win32DiskImager.",
+              title: "Write .img onto a spare microSD card",
+              text: "Flash `.img` directly onto your blank spare card using **BalenaEtcher**, **Rufus**, or **Win32DiskImager**.",
             },
             {
               number: "03",
-              text: "Force power off if stuck (hold Power 8–10 seconds), insert the recovery card, and turn the device on normally.",
+              title: "Boot the handheld with Recovery card",
+              text: "Force power off if stuck (hold `Power` **8–10 seconds**), insert the recovery card, and turn the device on normally.",
             },
             {
               number: "04",
-              text: "Wait for internal eMMC restoration to finish, then power off, remove the recovery card, and insert your main FAT32 SD Base card.",
+              title: "Swap back to your main SD Base card",
+              text: "Wait for internal eMMC restoration to complete, then power off, remove the recovery card, and insert your main `FAT32` **SD Base** card.",
             },
           ],
         },
@@ -793,15 +833,18 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: `Tải tệp ${ntRelease.fileName} (${ntRelease.fileSize}) từ bản phát hành ${ntRelease.tag} chính thức trên GitHub.`,
+              title: `Tải gói ${ntRelease.fileName}`,
+              text: `Tải tệp \`${ntRelease.fileName}\` (**${ntRelease.fileSize}**) từ bản phát hành **${ntRelease.tag}** chính thức trên GitHub.`,
             },
             {
               number: "02",
-              text: "Giải nén vào thư mục Apps trên thẻ nhớ sao cho cấu trúc đúng là SDCARD/Apps/NT_Theme/.",
+              title: "Giải nén đúng cấu trúc vào thư mục Apps",
+              text: "Giải nén vào thư mục `Apps` trên thẻ nhớ sao cho cấu trúc đúng là `SDCARD/Apps/NT_Theme/`.",
             },
             {
               number: "03",
-              text: "Bật máy TrimUI Brick Pro, kết nối WiFi trong Settings, sau đó mở Apps → NT Theme.",
+              title: "Kết nối Wi-Fi và mở NT Theme trên máy",
+              text: "Bật **TrimUI Brick Pro**, kết nối Wi-Fi trong **Settings**, sau đó mở `Apps → NT Theme`.",
             },
           ],
         },
@@ -863,11 +906,13 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "Khi mở app có WiFi và có bản mới, thanh CÓ BẢN CẬP NHẬT MỚI sẽ hiện ở đầu màn hình (cùng badge CÓ BẢN MỚI ở góc phải).",
+              title: "Nhận diện thông báo CÓ BẢN CẬP NHẬT MỚI",
+              text: "Khi mở app có Wi-Fi và có bản mới, thanh **CÓ BẢN CẬP NHẬT MỚI** sẽ hiện ở đầu màn hình (cùng badge **CÓ BẢN MỚI** ở góc phải).",
             },
             {
               number: "02",
-              text: "Bấm START → chọn Kiểm tra cập nhật App → bấm A (CẬP NHẬT NGAY) để tự tải, giải nén và khởi động lại app.",
+              title: "Bấm START → CẬP NHẬT NGAY",
+              text: "Bấm `START` → chọn **Kiểm tra cập nhật App** → bấm `A` (**CẬP NHẬT NGAY**) để tự tải, giải nén và khởi động lại app.",
             },
           ],
         },
@@ -916,15 +961,18 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: `Download ${ntRelease.fileName} (${ntRelease.fileSize}) from the official GitHub Release ${ntRelease.tag}.`,
+              title: `Download ${ntRelease.fileName}`,
+              text: `Download \`${ntRelease.fileName}\` (**${ntRelease.fileSize}**) from the official GitHub Release **${ntRelease.tag}**.`,
             },
             {
               number: "02",
-              text: "Extract it into your SD card Apps directory so the layout matches SDCARD/Apps/NT_Theme/.",
+              title: "Extract to SDCARD/Apps/NT_Theme/",
+              text: "Extract it into your SD card `Apps` directory so the layout matches `SDCARD/Apps/NT_Theme/`.",
             },
             {
               number: "03",
-              text: "Boot your TrimUI Brick Pro, connect to WiFi in Settings, and launch Apps → NT Theme.",
+              title: "Connect Wi-Fi and open NT Theme",
+              text: "Boot your **TrimUI Brick Pro**, connect Wi-Fi in **Settings**, and launch `Apps → NT Theme`.",
             },
           ],
         },
@@ -986,11 +1034,13 @@ export const GUIDE_ITEMS: GuideItem[] = [
           items: [
             {
               number: "01",
-              text: "When WiFi is connected and a newer release exists, an update banner and badge appear automatically.",
+              title: "Watch for the update banner",
+              text: "When Wi-Fi is connected and a newer release exists, an **update banner and badge** appear automatically.",
             },
             {
               number: "02",
-              text: "Press START → select Check App Update → press A to download, extract, and relaunch automatically.",
+              title: "Press START → Check App Update",
+              text: "Press `START` → select **Check App Update** → press `A` to download, extract, and relaunch automatically.",
             },
           ],
         },

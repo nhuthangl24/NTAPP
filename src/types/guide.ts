@@ -24,6 +24,7 @@ export type GuideBlock =
       type: "steps";
       items: {
         number: string;
+        title?: string;
         text: string;
       }[];
     }

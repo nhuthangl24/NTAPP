@@ -7,6 +7,8 @@ import { ScreenshotGallery } from "@/components/download/ScreenshotGallery";
 import { SupportAuthorCard } from "@/components/download/SupportAuthorCard";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
+import { InstructionStepList } from "@/components/ui/InstructionStepList";
+import { RichText } from "@/components/ui/RichText";
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale, ResourceItem } from "@/types/catalog";
 import type { GuideItem } from "@/types/guide";
@@ -203,25 +205,18 @@ export async function ResourceDetailView({
               <h2 className="text-xl font-bold tracking-tight text-ink">
                 {tDetail("installHeading")}
               </h2>
-              <ol className="mt-4 divide-y divide-hairline border-t border-b border-hairline">
-                {item.installationInstructions.map((step) => (
-                  <li
-                    key={step.stepNumber}
-                    className="flex items-start gap-4 py-4 text-sm"
-                  >
-                    <span className="font-mono text-xs font-semibold text-accent-text">
-                      {step.stepNumber}
-                    </span>
-                    <span className="text-ink">
-                      {step.description[locale]}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <InstructionStepList
+                className="mt-5"
+                steps={item.installationInstructions.map((step) => ({
+                  number: step.stepNumber,
+                  title: step.title?.[locale],
+                  text: step.description[locale],
+                }))}
+              />
 
               {item.installationNote ? (
-                <div className="mt-5 border border-amber-border bg-amber-bg px-4 py-3 text-xs text-amber-text">
-                  {item.installationNote[locale]}
+                <div className="mt-4 border border-amber-border bg-amber-bg px-4 py-3 text-xs leading-relaxed text-amber-text">
+                  <RichText text={item.installationNote[locale]} />
                 </div>
               ) : null}
             </section>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
+import { RichText } from "@/components/ui/RichText";
 import type { FaqItem, Locale } from "@/types/catalog";
 
 interface FaqAccordionProps {
@@ -35,7 +36,7 @@ export function FaqAccordion({ items, locale }: FaqAccordionProps) {
             </button>
             {isOpen ? (
               <div className="pb-4 text-sm leading-relaxed text-ink-muted">
-                {item.answer[locale]}
+                <RichText text={item.answer[locale]} />
               </div>
             ) : null}
           </div>

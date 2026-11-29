@@ -166,43 +166,63 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     installationInstructions: [
       {
         stepNumber: "01",
+        title: {
+          vi: "Tải gói phát hành chính thức mới nhất",
+          en: "Download the latest release archive",
+        },
         description: {
-          vi: `Tải tệp ${ntRelease.fileName} (${ntRelease.fileSize}) trực tiếp từ mục GitHub Release ở cột bên phải.`,
-          en: `Download ${ntRelease.fileName} (${ntRelease.fileSize}) from the verified GitHub Release link on the right.`,
+          vi: `Tải tệp \`${ntRelease.fileName}\` (**${ntRelease.fileSize}**) trực tiếp từ nút **GitHub Release** ở cột bên phải.`,
+          en: `Download \`${ntRelease.fileName}\` (**${ntRelease.fileSize}**) from the verified **GitHub Release** link on the right.`,
         },
       },
       {
         stepNumber: "02",
+        title: {
+          vi: "Giải nén đúng đường dẫn vào thẻ nhớ",
+          en: "Extract to the SD card Apps directory",
+        },
         description: {
-          vi: "Giải nén vào thư mục Apps trên thẻ nhớ sao cho đúng cấu trúc SDCARD/Apps/NT_Theme/ (chứa config.json, icon.png, launch.sh).",
-          en: "Extract into the Apps folder on your SD card matching SDCARD/Apps/NT_Theme/ (containing config.json, icon.png, launch.sh).",
+          vi: "Giải nén vào thư mục `Apps` trên thẻ nhớ sao cho đúng cấu trúc `SDCARD/Apps/NT_Theme/` (chứa `config.json`, `icon.png`, `launch.sh`).",
+          en: "Extract into the `Apps` folder on your SD card matching `SDCARD/Apps/NT_Theme/` (containing `config.json`, `icon.png`, `launch.sh`).",
         },
       },
       {
         stepNumber: "03",
+        title: {
+          vi: "Kết nối Wi-Fi và mở ứng dụng trên máy",
+          en: "Connect Wi-Fi and launch NT Theme",
+        },
         description: {
-          vi: "Bật máy TrimUI Brick Pro, kết nối WiFi trong Settings, sau đó mở Apps → NT Theme.",
-          en: "Power on your TrimUI Brick Pro, connect to WiFi in Settings, then open Apps → NT Theme.",
+          vi: "Bật **TrimUI Brick Pro**, kết nối Wi-Fi trong **Settings**, sau đó mở `Apps → NT Theme`.",
+          en: "Boot **TrimUI Brick Pro**, connect Wi-Fi in **Settings**, then open `Apps → NT Theme`.",
         },
       },
       {
         stepNumber: "04",
+        title: {
+          vi: "Tùy chỉnh Âm thanh Theme (BGM) & sao lưu gốc",
+          en: "Configure Theme Audio (BGM) safely",
+        },
         description: {
-          vi: "Vào Cài đặt (START) → Âm thanh Theme để tắt nhạc nền BGM hoặc toàn bộ âm thanh trên mọi theme (hệ thống tự sao lưu nhạc gốc để bật lại bất kỳ lúc nào & tự áp dụng cho theme tải mới).",
-          en: "Open Settings (START) → Theme Audio to mute background BGM or all UI audio non-destructively (keeps original audio backups and auto-applies to newly downloaded themes).",
+          vi: "Bấm `START` → **Âm thanh Theme** để tắt nhạc nền **BGM** hoặc toàn bộ âm thanh trên mọi theme (hệ thống tự **sao lưu nhạc gốc** để bật lại bất kỳ lúc nào & tự áp dụng cho theme tải mới).",
+          en: "Press `START` → **Theme Audio** to mute background **BGM** or all sound non-destructively (keeps **lossless audio backups** and auto-applies to newly downloaded themes).",
         },
       },
       {
         stepNumber: "05",
+        title: {
+          vi: "Phím điều khiển & cập nhật OTA nhanh",
+          en: "Controls & Wi-Fi OTA updates",
+        },
         description: {
-          vi: "Điều khiển: D-Pad chọn mục, A cài/áp dụng, B quay lại, X gỡ theme, Y đồng bộ thẻ nhớ & làm mới kho, L1/R1 đổi tab, SELECT đảo A/B, START mở Cài đặt & OTA, MENU thoát.",
-          en: "Controls: D-Pad navigates, A installs/applies, B goes back, X uninstalls, Y syncs SD card & refreshes store, L1/R1 switches tabs, SELECT swaps A/B, START opens Settings & OTA, MENU exits.",
+          vi: "`D-Pad` chọn mục · `A` cài/áp dụng · `B` quay lại · `X` gỡ theme · `Y` **đồng bộ thẻ nhớ & làm mới kho** · `L1`/`R1` đổi tab · `SELECT` đảo A/B · `START` mở **Cài đặt & OTA** · `MENU` thoát.",
+          en: "`D-Pad` navigate · `A` install/apply · `B` back · `X` uninstall · `Y` **sync SD & refresh store** · `L1`/`R1` switch tabs · `SELECT` swap A/B · `START` **Settings & OTA** · `MENU` exit.",
         },
       },
     ],
     installationNote: {
-      vi: "Lưu ý: Không giải nén bị lồng 2 lớp thư mục Apps/NT_Theme/NT_Theme/. Nếu gặp lỗi đồng bộ, bấm phím Y trong ứng dụng.",
-      en: "Note: Do not double-nest folders as Apps/NT_Theme/NT_Theme/. Press Y inside the app anytime to clean and resync SD folders.",
+      vi: "**Lưu ý:** Không giải nén bị lồng 2 lớp thư mục `Apps/NT_Theme/NT_Theme/`. Nếu gặp lỗi đồng bộ, bấm phím `Y` trong ứng dụng.",
+      en: "**Note:** Do not double-nest folders as `Apps/NT_Theme/NT_Theme/`. Press `Y` inside the app anytime to clean and resync SD folders.",
     },
     features: [
       {
@@ -403,64 +423,96 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     installationInstructions: [
       {
         stepNumber: "01",
+        title: {
+          vi: "Kiểm tra & nâng Stock Firmware tối thiểu",
+          en: "Verify minimum Stock Firmware prerequisite",
+        },
         description: {
-          vi: "Kiểm tra & nâng cấp Stock Firmware tối thiểu trước khi cài NX Redux: vào Settings → System → Device Info trên máy gốc, đảm bảo Brick / Brick Hammer từ 1.1.1+, Brick Pro từ 1.1.1 hoặc 1.1.2, Smart Pro S từ 1.0.1 hoặc 1.0.2 (Smart Pro tối thiểu 1.1.1). Firmware thấp hơn sẽ thiếu thư viện hệ thống cho âm thanh/Bluetooth.",
-          en: "Check & update minimum Stock Firmware before installing NX Redux: go to Settings → System → Device Info and verify Brick/Brick Hammer >= 1.1.1, Brick Pro 1.1.1/1.1.2, Smart Pro S 1.0.1/1.0.2 (Smart Pro >= 1.1.1). Older stock firmware lacks required system libraries.",
+          vi: "Vào `Settings → System → Device Info` trên máy gốc, đảm bảo đạt mức tối thiểu: **Brick / Brick Hammer** `>= 1.1.1`, **Brick Pro** `1.1.1` hoặc `1.1.2`, **Smart Pro S** `1.0.1` hoặc `1.0.2` (**Smart Pro** `>= 1.1.1`). Firmware cũ hơn sẽ thiếu thư viện âm thanh & Bluetooth.",
+          en: "Check `Settings → System → Device Info` and confirm at least: **Brick / Brick Hammer** `>= 1.1.1`, **Brick Pro** `1.1.1` or `1.1.2`, **Smart Pro S** `1.0.1` or `1.0.2` (**Smart Pro** `>= 1.1.1`). Older firmware lacks required libraries.",
         },
       },
       {
         stepNumber: "02",
+        title: {
+          vi: "Format thẻ microSD sang định dạng exFAT",
+          en: "Format your microSD card as exFAT",
+        },
         description: {
-          vi: "Chuẩn bị thẻ microSD chính hãng và format sang định dạng exFAT (khuyên dùng thay cho FAT32 để chứa ROM dung lượng lớn > 4 GB ổn định hơn). Trên Windows chọn Format → File system: exFAT; trên macOS mở Disk Utility → Erase → Format: ExFAT (Scheme: Master Boot Record).",
-          en: "Format a reputable microSD card as exFAT (preferred over FAT32 for > 4 GB ROMs and stability). On Windows pick File system: exFAT; on macOS Disk Utility choose Format: ExFAT, Scheme: Master Boot Record.",
+          vi: "Dùng thẻ chính hãng và format sang **`exFAT`** (ưu tiên thay FAT32 để chép ROM `> 4 GB` ổn định). Trên **Windows**: `Format → exFAT`; trên **macOS**: mở `Disk Utility → Erase → Format: ExFAT` (`Scheme: Master Boot Record`).",
+          en: "Use a branded card formatted as **`exFAT`** (preferred over FAT32 for `> 4 GB` ROMs). On **Windows**: `Format → exFAT`; on **macOS**: `Disk Utility → Erase → Format: ExFAT` (`Master Boot Record`).",
         },
       },
       {
         stepNumber: "03",
+        title: {
+          vi: "Tải đúng tệp .zip theo dòng máy TrimUI",
+          en: "Download the model-specific archive",
+        },
         description: {
-          vi: "Tải đúng tệp NXRedux-v2.5.1-<model>.zip khớp chính xác phần cứng của bạn (brickpro.zip cho Brick Pro, brick.zip cho Brick/Hammer, smartpros.zip cho Smart Pro S, smartpro.zip cho Smart Pro). Không dùng chung gói giữa các dòng máy.",
-          en: "Download the exact NXRedux-v2.5.1-<model>.zip matching your handheld hardware (brickpro, brick, smartpros, or smartpro). Releases are model-specific and never interchangeable.",
+          vi: "Chọn đúng gói ở cột tải bên phải: `brickpro.zip` (**Brick Pro**), `brick.zip` (**Brick / Hammer**), `smartpros.zip` (**Smart Pro S**), `smartpro.zip` (**Smart Pro**). **Không dùng lẫn** gói giữa các dòng máy.",
+          en: "Download the exact archive on the right: `brickpro.zip` (**Brick Pro**), `brick.zip` (**Brick / Hammer**), `smartpros.zip` (**Smart Pro S**), `smartpro.zip` (**Smart Pro**). Releases are **not interchangeable**.",
         },
       },
       {
         stepNumber: "04",
+        title: {
+          vi: "Chép toàn bộ ra gốc thẻ nhớ — giữ nguyên MinUI.zip",
+          en: "Copy files to SD root — keep MinUI.zip zipped",
+        },
         description: {
-          vi: "Giải nén gói zip vừa tải ra máy tính rồi copy toàn bộ thư mục/file bên trong vào thư mục gốc thẻ nhớ (SDCARD/). Kiểm tra trong gốc thẻ phải có thư mục trimui/, Bios/, Roms/, Saves/, Tools/, Emus/ và tệp MinUI.zip (TUYỆT ĐỐI KHÔNG giải nén MinUI.zip).",
-          en: "Extract the release archive on your computer and copy all contents directly to the SD card root (SDCARD/). Confirm the root holds trimui/, Bios/, Roms/, Saves/, Tools/, Emus/, and MinUI.zip (DO NOT unzip MinUI.zip).",
+          vi: "Giải nén gói zip vừa tải trên máy tính rồi copy toàn bộ vào gốc thẻ (`SDCARD/`), gồm `trimui/`, `Bios/`, `Roms/`, `Saves/`, `Tools/`, `Emus/` và tệp `MinUI.zip`. **TUYỆT ĐỐI KHÔNG giải nén `MinUI.zip`.**",
+          en: "Extract the release archive on your computer and copy everything to SD root (`SDCARD/`), including `trimui/`, `Bios/`, `Roms/`, `Saves/`, `Tools/`, `Emus/`, and `MinUI.zip`. **DO NOT unzip `MinUI.zip`.**",
         },
       },
       {
         stepNumber: "05",
+        title: {
+          vi: "Chép sẵn ROM và BIOS đúng thư mục hệ máy",
+          en: "Preload your ROM and BIOS subfolders",
+        },
         description: {
-          vi: "Chép sẵn ROM và BIOS của bạn vào đúng thư mục con theo hệ máy (ví dụ Roms/Game Boy Advance (GBA)/game.gba và Bios/GBA/gba_bios.bin, Bios/PS/scph5501.bin). Bộ cài NX Redux sạch không kèm sẵn game hay BIOS.",
-          en: "Preload your own games into system subfolders under Roms/ (e.g., Roms/Game Boy Advance (GBA)/) and required BIOS files under Bios/<SYSTEM>/ (NX Redux ships without ROMs or copyrighted BIOS files).",
+          vi: "Chép game vào `Roms/<Hệ máy>/` (VD: `Roms/Game Boy Advance (GBA)/game.gba`) và BIOS vào `Bios/<HỆ>/` (VD: `Bios/GBA/gba_bios.bin`, `Bios/PS/scph5501.bin`). Bộ cài sạch không kèm sẵn ROM/BIOS.",
+          en: "Add games to `Roms/<Console>/` (e.g. `Roms/Game Boy Advance (GBA)/`) and BIOS files to `Bios/<SYSTEM>/` (clean build omits ROMs and copyrighted BIOS files).",
         },
       },
       {
         stepNumber: "06",
+        title: {
+          vi: "Khởi động lần đầu & nâng cấp Bluetooth stack",
+          en: "First boot & BlueZ Bluetooth stack upgrade",
+        },
         description: {
-          vi: "Eject thẻ an toàn khỏi máy tính, gắn vào máy TrimUI đang tắt nguồn rồi bật máy. Lần khởi động đầu tiên máy sẽ tự bung MinUI.zip và chạy thêm bước Extracting / Installing gói nextui.upgrade_bluez.*.pakz để nâng cấp Bluetooth stack (BlueZ, bluez-alsa, SBC codec) vào bộ nhớ hệ thống — chờ chạy xong hoàn toàn không tắt nguồn.",
-          en: "Safely eject and insert the card into your powered-off TrimUI, then boot. First startup extracts MinUI.zip and runs a one-time Extracting / Installing pass for nextui.upgrade_bluez.*.pakz to flash the upgraded BlueZ/SBC Bluetooth stack onto internal storage—do not interrupt power.",
+          vi: "Eject thẻ an toàn, cắm vào máy đang tắt nguồn rồi bật máy. Chờ **1–3 phút** để trình cài bung `MinUI.zip` và chạy bước `Extracting / Installing` gói `nextui.upgrade_bluez.*.pakz` nâng cấp **BlueZ / SBC codec** vào bộ nhớ trong — **không tắt nguồn giữa chừng**.",
+          en: "Safely eject, insert into your powered-off TrimUI, and boot. Wait **1–3 minutes** while it unpacks `MinUI.zip` and installs `nextui.upgrade_bluez.*.pakz` (**BlueZ / SBC codec** onto internal storage)—**do not power off**.",
         },
       },
       {
         stepNumber: "07",
+        title: {
+          vi: "Phím tắt 4 tab, Box Art & cập nhật OTA Wi-Fi",
+          en: "Launcher shortcuts, Artwork & Wi-Fi OTA",
+        },
         description: {
-          vi: "Khi vào launcher 4 tab (Home, Consoles, Collections, Tools): dùng L1/R1 đổi tab, A mở game, SELECT (bấm nhanh) mở Game Switcher, START tìm kiếm nhanh, MENU (trong game) để lưu/load state và chỉnh shader. Vào Tools → Wi-Fi kết nối mạng, sau đó dùng Settings → About để cập nhật OTA hoặc Tools → Artwork Manager tải ảnh bìa.",
-          en: "On the 4-tab launcher (Home, Consoles, Collections, Tools), use L1/R1 to switch tabs, A to launch, SELECT (short press) for Game Switcher, START to search, and MENU in-game for saves/shaders. Connect Wi-Fi in Settings to run Settings → About OTA updates or Tools → Artwork Manager.",
+          vi: "`L1`/`R1` chuyển tab (`Home · Consoles · Collections · Tools`) · `A` mở game · `SELECT` **Game Switcher** · `START` tìm kiếm · `MENU` lưu/thoát game. Vào `Settings → Wi-Fi` để dùng `Settings → About` (**OTA**) hoặc `Tools → Artwork Manager`.",
+          en: "`L1`/`R1` switch tabs (`Home · Consoles · Collections · Tools`) · `A` launch · `SELECT` **Game Switcher** · `START` search · `MENU` in-game menu. Enable Wi-Fi for `Settings → About` (**OTA**) and `Tools → Artwork Manager`.",
         },
       },
       {
         stepNumber: "08",
+        title: {
+          vi: "Đồng bộ nhiều máy qua Device Sync (không đổi thẻ)",
+          en: "Sync multiple handhelds with Device Sync",
+        },
         description: {
-          vi: "Khi dùng nhiều máy TrimUI khác nhau (VD: Brick và Smart Pro S), tuyệt đối không rút thẻ SD từ máy này cắm qua máy kia. Hãy mở Tools → Device Sync trên cả 2 máy qua cùng mạng Wi-Fi hoặc dây USB-C để đồng bộ Saves, Collections và ROM (bấm X bật/tắt sync ROM).",
-          en: "If you own multiple TrimUI models (e.g. Brick and Smart Pro S), never swap SD cards between hardware models. Open Tools → Device Sync on both handhelds over Wi-Fi or USB-C cable to safely sync saves, collections, and optional ROMs (press X to toggle ROM sync).",
+          vi: "Nếu sở hữu nhiều model TrimUI (VD: **Brick** và **Smart Pro S**), **không rút thẻ SD cắm sang dòng máy khác**. Hãy mở `Tools → Device Sync` trên cả 2 máy qua Wi-Fi hoặc cáp USB-C (`X` bật/tắt sync ROM) để đồng bộ Saves & Collections.",
+          en: "Own two TrimUI models (e.g. **Brick** & **Smart Pro S**)? **Never swap SD cards between models.** Open `Tools → Device Sync` on both over Wi-Fi or USB-C (`X` toggles ROM sync) to transfer saves & collections.",
         },
       },
     ],
     installationNote: {
-      vi: "Quan trọng: Không giải nén tệp MinUI.zip. Lần cài đầu có nâng cấp BlueZ vào bộ nhớ trong; nếu muốn quay về Stack Bluetooth/OS mặc định chỉ cần flash lại Stock OS (.awimg).",
-      en: "Important: Never unzip MinUI.zip. First boot updates internal BlueZ Bluetooth libraries; to revert completely back to factory stack/UI, simply reflash Stock OS (.awimg).",
+      vi: "**Quan trọng:** Không giải nén tệp `MinUI.zip`. Lần cài đầu có nâng cấp **BlueZ** vào bộ nhớ trong; nếu muốn quay về Stack Bluetooth/OS mặc định chỉ cần flash lại Stock OS (`.awimg`).",
+      en: "**Important:** Never unzip `MinUI.zip`. First boot updates internal **BlueZ** Bluetooth libraries; to revert completely back to factory stack/UI, simply reflash Stock OS (`.awimg`).",
     },
     features: [
       {
@@ -657,64 +709,96 @@ export const SOFTWARE_ITEMS: ResourceItem[] = [
     installationInstructions: [
       {
         stepNumber: "01",
+        title: {
+          vi: "Kiểm tra đúng mã máy TG4040 & sao lưu dữ liệu",
+          en: "Confirm TG4040 hardware & back up data",
+        },
         description: {
-          vi: "Kiểm tra đúng máy là TrimUI Brick Pro (TG4040) — không dùng file của Brick thường (TG3040) hay Smart Pro (TG5040). Sao lưu toàn bộ Roms/, Bios/, Saves/ sang máy tính trước khi làm sạch thẻ nhớ.",
-          en: "Confirm your handheld is strictly TrimUI Brick Pro (TG4040)—never mix TG3040 or TG5040 files. Back up existing Roms/, Bios/, and Saves/ before formatting.",
+          vi: "Chỉ sử dụng cho **TrimUI Brick Pro (`TG4040`)** — tuyệt đối không dùng file của Brick thường (`TG3040`) hay Smart Pro (`TG5040`). Hãy sao lưu toàn bộ `Roms/`, `Bios/`, `Saves/` ra máy tính trước khi format thẻ.",
+          en: "Strictly for **TrimUI Brick Pro (`TG4040`)**—never mix `TG3040` or `TG5040` files. Back up existing `Roms/`, `Bios/`, and `Saves/` to your PC/Mac before formatting.",
         },
       },
       {
         stepNumber: "02",
+        title: {
+          vi: "Sạc pin > 50% & Format thẻ sang FAT32 (MBR)",
+          en: "Charge > 50% & format microSD as FAT32 (MBR)",
+        },
         description: {
-          vi: "Sạc pin máy trên 50% và format thẻ nhớ chính sang FAT32 (MBR). Trên Windows với thẻ >= 64 GB: dùng Rufus chọn Boot selection = Non bootable, Partition scheme = MBR, File system = Large FAT32; trên macOS Disk Utility chọn Format = MS-DOS (FAT), Scheme = Master Boot Record.",
-          en: "Charge battery > 50% and format your primary microSD card to FAT32 (MBR). On Windows for >= 64 GB cards use Rufus (Non bootable + MBR + Large FAT32); on macOS Disk Utility pick MS-DOS (FAT) + Master Boot Record.",
+          vi: "Với thẻ `>= 64 GB` trên **Windows**, mở **Rufus** chọn `Non bootable` + `Partition scheme: MBR` + `File system: Large FAT32`. Trên **macOS**, mở `Disk Utility → Erase → Format: MS-DOS (FAT)` (`Scheme: Master Boot Record`).",
+          en: "For `>= 64 GB` cards on **Windows**, use **Rufus** set to `Non bootable`, `Partition scheme: MBR`, and `File system: Large FAT32`. On **macOS**, use `Disk Utility → MS-DOS (FAT)` + `Master Boot Record`.",
         },
       },
       {
         stepNumber: "03",
+        title: {
+          vi: "Giải nén và chép file .awimg ra gốc thẻ FAT32",
+          en: "Extract & copy .awimg file to FAT32 root",
+        },
         description: {
-          vi: "Tải trimui_tg4040_20260717_v1.1.1.7z (~127.1 MB), giải nén bằng 7-Zip hoặc Keka để lấy tệp .awimg rồi chép duy nhất tệp .awimg đó vào thư mục gốc (root) của thẻ FAT32 (không bỏ trong thư mục con).",
-          en: "Download and extract trimui_tg4040_20260717_v1.1.1.7z (~127.1 MB), then copy the extracted .awimg file directly into the FAT32 SD card root (not inside a subfolder).",
+          vi: "Tải `trimui_tg4040_20260717_v1.1.1.7z` (**127.1 MB**), giải nén bằng `7-Zip` hoặc `Keka` lấy tệp `.awimg` và chép **duy nhất** tệp `.awimg` đó thẳng ra thư mục gốc thẻ FAT32 (không bỏ vào thư mục con).",
+          en: "Extract `trimui_tg4040_20260717_v1.1.1.7z` (**127.1 MB**) via `7-Zip` or `Keka`, then copy **only** the extracted `.awimg` file directly into the FAT32 SD card root.",
         },
       },
       {
         stepNumber: "04",
+        title: {
+          vi: "Kích hoạt chế độ Flash bằng Volume - + Power",
+          en: "Trigger firmware flash via Volume Down + Power",
+        },
         description: {
-          vi: "Tắt hẳn nguồn TrimUI Brick Pro (đợi màn hình & đèn LED tắt hoàn toàn), gắn thẻ FAT32 chứa .awimg vào máy, sau đó nhấn giữ đồng thời phím Volume - (Giảm âm lượng) + Power cho đến khi hiện thanh tiến trình flash màu xanh lá thì thả tay.",
-          en: "Power off the TrimUI Brick Pro completely, insert the FAT32 card containing .awimg, then press and hold Volume Down (-) + Power together until the green flashing progress bar appears before releasing.",
+          vi: "**Tắt hẳn nguồn máy** (chờ màn hình & đèn LED tắt hoàn toàn), gắn thẻ FAT32 chứa `.awimg`, rồi nhấn giữ đồng thời `Volume -` + `Power` cho đến khi hiện **thanh tiến trình màu xanh lá** mới thả tay.",
+          en: "**Power off completely** (wait for screen & LEDs to turn dark), insert the FAT32 card, and hold `Volume -` + `Power` together until the **green flashing progress bar** appears.",
         },
       },
       {
         stepNumber: "05",
+        title: {
+          vi: "Đợi nạp xong Firmware & XÓA tệp .awimg",
+          en: "Wait for reboot & DELETE the .awimg file",
+        },
         description: {
-          vi: "Đợi khoảng 2–3 phút để máy nạp xong Firmware v1.1.1-20260717 (sửa lệch LCD & tối ưu joystick) và tự khởi động vào màn hình chính. Sau đó tắt máy, cắm lại thẻ vào PC/Mac và XÓA tệp .awimg ở gốc thẻ để tránh máy tự nạp lại.",
-          en: "Wait 2–3 minutes for v1.1.1-20260717 (LCD alignment + joystick sensitivity fix) to finish flashing and reboot. Afterward power off, reconnect the card to your computer, and DELETE the .awimg file from SD root.",
+          vi: "Đợi **2–3 phút** để máy flash xong `v1.1.1-20260717` (sửa lệch LCD & cân chỉnh joystick) và tự khởi động lại. Sau đó tắt máy, cắm thẻ lại vào PC/Mac và **XÓA tệp `.awimg`** ở gốc thẻ để tránh flash lại.",
+          en: "Wait **2–3 minutes** for `v1.1.1-20260717` (LCD alignment & joystick fix) to finish and reboot. Then power off, reconnect the SD card, and **DELETE `.awimg`** from the root.",
         },
       },
       {
         stepNumber: "06",
+        title: {
+          vi: "Giải nén gói SD Base thẳng vào gốc thẻ nhớ",
+          en: "Extract SD Base assets straight to SD root",
+        },
         description: {
-          vi: "Giải nén trimui_brick_pro_tg4040_sd_base_20260626.7z (~399.2 MB) trực tiếp vào thư mục gốc thẻ FAT32 sao cho các thư mục Apps/, Emus/, RetroArch/, Roms/, Themes/ nằm thẳng ngoài root (không bị lồng trong thư mục cha trimui_brick_pro_.../). Chép lại ROM & Save của bạn.",
-          en: "Extract trimui_brick_pro_tg4040_sd_base_20260626.7z (~399.2 MB) directly into the FAT32 SD root so Apps/, Emus/, RetroArch/, Roms/, and Themes/ sit at top level (not nested inside an extra wrapper folder), then restore your ROMs and saves.",
+          vi: "Giải nén `trimui_brick_pro_tg4040_sd_base_20260626.7z` (**399.2 MB**) trực tiếp vào gốc thẻ FAT32 sao cho `Apps/`, `Emus/`, `RetroArch/`, `Roms/`, `Themes/` nằm thẳng ngoài root (**không lồng thêm thư mục cha**). Chép lại ROM & Save của bạn.",
+          en: "Extract `trimui_brick_pro_tg4040_sd_base_20260626.7z` (**399.2 MB**) directly onto FAT32 root so `Apps/`, `Emus/`, `RetroArch/`, `Roms/`, and `Themes/` sit at top level (**avoid nesting**), then restore your ROMs & saves.",
         },
       },
       {
         stepNumber: "07",
+        title: {
+          vi: "Quét lại thư viện & kiểm tra phiên bản Stock OS",
+          en: "Refresh ROM list & verify Firmware version",
+        },
         description: {
-          vi: "Cắm thẻ lại vào TrimUI Brick Pro, bật máy, vào tab Games bấm MENU → Refresh Roms để hệ thống nhận game mới. Kiểm tra lại phiên bản tại Settings → System → Device Info để xác nhận đang ở v1.1.1-20260717.",
-          en: "Reinsert the card into TrimUI Brick Pro, boot into Stock OS, open Games and press MENU → Refresh Roms. Verify the installed build under Settings → System → Device Info (v1.1.1-20260717).",
+          vi: "Gắn thẻ lại vào Brick Pro, bật nguồn → vào tab **Games** bấm `MENU → Refresh Roms`. Kiểm tra xác nhận phiên bản tại `Settings → System → Device Info` (`v1.1.1-20260717`).",
+          en: "Insert the card back into Brick Pro, boot into Stock OS, open **Games**, and run `MENU → Refresh Roms`. Verify `v1.1.1-20260717` in `Settings → System → Device Info`.",
         },
       },
       {
         stepNumber: "08",
+        title: {
+          vi: "[Cách 2] Cứu máy bằng SD Recovery (.img) nếu bị Brick",
+          en: "[Method 2] Unbrick stuck device using SD Recovery (.img)",
+        },
         description: {
-          vi: "[Cách 2 — Cứu máy khi treo logo / brick không nhận Volume - + Power]: Dùng một thẻ nhớ phụ TRỐNG (dữ liệu trên thẻ phụ sẽ bị xóa sạch), giải nén sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z lấy file .img và dùng BalenaEtcher / Rufus / Win32DiskImager flash file .img vào thẻ phụ. Gắn thẻ phụ vào máy bật nguồn bình thường cho máy tự cứu eMMC, xong tắt máy và lắp lại thẻ chính ở Bước 6.",
-          en: "[Method 2 — Unbrick if stuck on logo / .awimg trigger fails]: Use a blank SPARE microSD card (all data erased), extract sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z to get the .img, and flash it onto the spare card with BalenaEtcher / Rufus / Win32DiskImager. Insert into powered-off handheld, boot to complete eMMC recovery, then swap back to your main SD Base card.",
+          vi: "Nếu máy treo logo hoặc không nhận `Volume - + Power`: dùng một **thẻ phụ TRỐNG** (sẽ bị xóa sạch), giải nén `sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z` lấy file `.img` rồi flash lên thẻ phụ bằng **BalenaEtcher** / **Rufus** / **Win32DiskImager**. Gắn thẻ phụ bật máy chờ cứu xong, rồi tắt máy thay lại thẻ chính ở Bước 6.",
+          en: "If stuck on logo or `.awimg` fails: extract `sd_recovery_tg4040_brick_pro_v1.1.1_20260717.7z` to get `.img`, flash it onto a **blank SPARE card** via **BalenaEtcher** / **Rufus** / **Win32DiskImager**, boot from that card to restore internal eMMC, then swap back to your main SD Base card.",
         },
       },
     ],
     installationNote: {
-      vi: "Chỉ dùng cho TrimUI Brick Pro (TG4040). Khi giải nén SD Base, hãy chắc chắn Apps/, Emus/, Roms/ nằm thẳng ở gốc thẻ FAT32 và nhớ xóa file .awimg sau khi flash xong.",
-      en: "Strictly for TrimUI Brick Pro (TG4040). Ensure Apps/, Emus/, and Roms/ sit directly at the FAT32 root (not nested) and delete .awimg after flashing completes.",
+      vi: "**Lưu ý:** Chỉ dùng cho TrimUI Brick Pro (`TG4040`). Khi giải nén SD Base, hãy chắc chắn `Apps/`, `Emus/`, `Roms/` nằm thẳng ở gốc thẻ FAT32 và nhớ **xóa file `.awimg`** sau khi flash xong.",
+      en: "**Note:** Strictly for TrimUI Brick Pro (`TG4040`). Ensure `Apps/`, `Emus/`, and `Roms/` sit directly at the FAT32 root (not nested) and **delete `.awimg`** after flashing completes.",
     },
     features: [
       {
