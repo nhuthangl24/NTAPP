@@ -67,7 +67,6 @@ export function SearchResultsView({
   }> = [
     { key: "all", count: initialBundle.totalCount },
     { key: "software", count: initialBundle.software.total },
-    { key: "tools", count: initialBundle.tools.total },
     { key: "games", count: initialBundle.games.total },
     { key: "guides", count: initialBundle.guides.total },
   ];

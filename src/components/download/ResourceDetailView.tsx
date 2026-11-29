@@ -1,3 +1,4 @@
+import { CheckCircle2, Download, ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { GuideCard } from "@/components/cards/GuideCard";
 import { ResourceCard } from "@/components/cards/ResourceCard";
@@ -7,9 +8,8 @@ import { ScreenshotGallery } from "@/components/download/ScreenshotGallery";
 import { SupportAuthorCard } from "@/components/download/SupportAuthorCard";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
-import { InstructionStepList } from "@/components/ui/InstructionStepList";
-import { RichText } from "@/components/ui/RichText";
 import { Link } from "@/lib/i18n/navigation";
+import { isDownloadSourceActive } from "@/lib/utils";
 import type { Locale, ResourceItem } from "@/types/catalog";
 import type { GuideItem } from "@/types/guide";
 
@@ -199,24 +199,96 @@ export async function ResourceDetailView({
             </div>
           </section>
 
-          {/* Installation Guide */}
-          {item.installationInstructions.length > 0 ? (
+          {/* Release Files & Sources */}
+          {item.downloadLinks.length > 0 ? (
             <section className="mt-12">
-              <h2 className="text-xl font-bold tracking-tight text-ink">
-                {tDetail("installHeading")}
-              </h2>
-              <InstructionStepList
-                className="mt-5"
-                steps={item.installationInstructions.map((step) => ({
-                  number: step.stepNumber,
-                  title: step.title?.[locale],
-                  text: step.description[locale],
-                }))}
-              />
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-xl font-bold tracking-tight text-ink">
+                  {tDetail("sourceFilesHeading")}
+                </h2>
+                <span className="font-mono text-[11px] text-ink-muted">
+                  v{item.version} · {item.fileSize}
+                </span>
+              </div>
 
-              {item.installationNote ? (
-                <div className="mt-4 border border-amber-border bg-amber-bg px-4 py-3 text-xs leading-relaxed text-amber-text">
-                  <RichText text={item.installationNote[locale]} />
+              <div className="mt-4 divide-y divide-hairline border border-hairline bg-surface">
+                {item.downloadLinks.map((source) => {
+                  const active = isDownloadSourceActive(source);
+                  const isZipOrBin = Boolean(source.fileName);
+                  return (
+                    <div
+                      key={source.id}
+                      className="flex flex-wrap items-center justify-between gap-4 p-4"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold text-ink">
+                            {source.label[locale]}
+                          </span>
+                          {source.isPrimary ? (
+                            <Badge variant="lime">
+                              {tDetail("primarySourceTag")}
+                            </Badge>
+                          ) : null}
+                          {active ? (
+                            <CheckCircle2
+                              className="h-3.5 w-3.5 text-accent-text"
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                        </div>
+                        {source.fileName ? (
+                          <p className="mt-1 truncate font-mono text-xs text-ink-muted">
+                            {source.fileName}
+                          </p>
+                        ) : source.url ? (
+                          <p className="mt-1 truncate font-mono text-xs text-ink-muted">
+                            {source.url}
+                          </p>
+                        ) : null}
+                      </div>
+
+                      {active && source.url ? (
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            source.isPrimary
+                              ? "inline-flex shrink-0 items-center gap-1.5 bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                              : "inline-flex shrink-0 items-center gap-1.5 border border-hairline bg-canvas px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent-border hover:text-accent-text"
+                          }
+                        >
+                          {isZipOrBin ? (
+                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                          <span>
+                            {isZipOrBin
+                              ? tDetail("downloadFree")
+                              : tDetail("openSourcePage")}
+                          </span>
+                        </a>
+                      ) : (
+                        <Badge>{tDetail("placeholderTag")}</Badge>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {relatedGuides[0] ? (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-hairline bg-canvas px-4 py-3 text-xs">
+                  <span className="text-ink-muted">
+                    {tDetail("guideCrossLinkPrefix")}
+                  </span>
+                  <Link
+                    href={`/guides/${relatedGuides[0].slug}`}
+                    className="font-mono font-semibold text-accent-text hover:underline"
+                  >
+                    {tDetail("guideCrossLinkBtn")}
+                  </Link>
                 </div>
               ) : null}
             </section>

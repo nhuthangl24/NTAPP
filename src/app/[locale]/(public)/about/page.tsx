@@ -82,32 +82,20 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Architecture */}
-      <section className="mt-14 border border-hairline bg-surface p-6 sm:p-8">
-        <h2 className="text-lg font-bold text-ink">{t("stackTitle")}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          {t("stackBody")}
-        </p>
-
-        <div className="mt-6 border border-amber-border bg-amber-bg px-4 py-3 text-xs text-amber-text">
-          {t("disclaimerNotice")}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/software"
-            className="bg-accent px-5 py-2.5 text-xs font-semibold text-accent-ink"
-          >
-            {tNav("software")}
-          </Link>
-          <Link
-            href="/guides"
-            className="border border-hairline bg-canvas px-5 py-2.5 text-xs text-ink hover:border-strong"
-          >
-            {tNav("guides")}
-          </Link>
-        </div>
-      </section>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link
+          href="/software"
+          className="bg-accent px-5 py-2.5 text-xs font-semibold text-accent-ink"
+        >
+          {tNav("software")}
+        </Link>
+        <Link
+          href="/guides"
+          className="border border-hairline bg-surface px-5 py-2.5 text-xs text-ink hover:border-strong"
+        >
+          {tNav("guides")}
+        </Link>
+      </div>
 
       <div className="mt-10">
         <SupportAuthorCard variant="banner" />

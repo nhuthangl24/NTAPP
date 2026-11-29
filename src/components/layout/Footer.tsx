@@ -39,14 +39,6 @@ export async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/tools"
-                  className="font-mono uppercase tracking-[0.08em] text-ink-muted transition-colors hover:text-ink"
-                >
-                  {tNav("tools")}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/games"
                   className="font-mono uppercase tracking-[0.08em] text-ink-muted transition-colors hover:text-ink"
                 >

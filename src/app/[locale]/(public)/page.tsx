@@ -62,9 +62,8 @@ export default async function HomePage({
 
   const indexRows = [
     { num: "01", label: "SOFTWARE", href: "/software", active: true },
-    { num: "02", label: "TOOLS", href: "/tools", active: false },
-    { num: "03", label: "GAMES", href: "/games", active: false },
-    { num: "04", label: "GUIDES", href: "/guides", active: false },
+    { num: "02", label: "GAMES", href: "/games", active: false },
+    { num: "03", label: "GUIDES", href: "/guides", active: false },
   ] as const;
 
   const stripItems = [
@@ -74,13 +73,6 @@ export default async function HomePage({
       desc: tHome("stripSoftwareDesc"),
       countLabel: `${tHome("resourceCount", { count: sectionCounts.software })} →`,
       href: "/software",
-    },
-    {
-      eyebrow: tHome("stripToolsLabel"),
-      title: tHome("stripToolsTitle"),
-      desc: tHome("stripToolsDesc"),
-      countLabel: `${tHome("resourceCount", { count: sectionCounts.tools })} →`,
-      href: "/tools",
     },
     {
       eyebrow: tHome("stripGamesLabel"),
@@ -159,9 +151,9 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 4-Column Category Strip */}
+      {/* 3-Column Category Strip */}
       <section className="border-y border-hairline">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stripItems.map((item) => (
             <Link
               key={item.href}

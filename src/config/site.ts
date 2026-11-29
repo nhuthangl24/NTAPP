@@ -24,7 +24,6 @@ export const SITE_CONFIG = {
 export const MAIN_NAV_ITEMS = [
   { key: "home", href: "/" },
   { key: "software", href: "/software" },
-  { key: "tools", href: "/tools" },
   { key: "games", href: "/games" },
   { key: "guides", href: "/guides" },
   { key: "about", href: "/about" },
